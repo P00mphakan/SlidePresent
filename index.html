@@ -128,7 +128,7 @@ const App=()=>{
  <div className="border-t border-gray-100 pt-4"><div className="editor-label mb-2">ภาพประกอบ / QR Code</div><button className="btn w-full" onClick={()=>upload(current.kind==='closing'?'image':'image')}>＋ เพิ่ม / เปลี่ยนภาพ</button>{current.image&&<button className="btn w-full mt-2" onClick={()=>patch('image',null)}>นำภาพออก</button>}<p className="text-[10px] text-gray-400 leading-relaxed mt-2">คลิกกรอบภาพบนสไลด์เพื่อเพิ่มภาพจากเครื่อง ภาพจะถูกบันทึกไว้ในเบราว์เซอร์นี้</p></div>
  </aside></main>
  <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={onFile}/>
- {present&&<div className="present-overlay"><div className="progress" style={{width:((active+1)/slides.length*100)+'%'}}></div><Slide/><div className="pres-controls"><button onClick={()=>move(-1)}>←</button><span className="pres-count">{active+1} / {slides.length}</span><button onClick={()=>move(1)}>→</button><button onClick={()=>setPresent(false)} title="ออกจากการนำเสนอ">✕</button></div></div>}
+ {present&&<div className="present-overlay active"><div className="progress" style={{width:((active+1)/slides.length*100)+'%'}}></div><Slide/><div className="pres-controls"><button onClick={()=>move(-1)}>←</button><span className="pres-count">{active+1} / {slides.length}</span><button onClick={()=>move(1)}>→</button><button onClick={()=>setPresent(false)} title="ออกจากการนำเสนอ">✕</button></div></div>}
  {lightbox&&<div className="fixed inset-0 z-[120] bg-black/90 flex items-center justify-center p-6" onClick={()=>setLightbox(null)}><button className="absolute top-5 right-5 text-white text-xl">✕</button><img src={lightbox} className="max-w-full max-h-full object-contain" /></div>}
  </div>;
 };
