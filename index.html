@@ -1,136 +1,2643 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#ffffff" />
-<title>DENT Smart Service | Presentation Studio</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Noto Sans Thai','sans-serif']},colors:{dent:{purple:'#7026A8',green:'#12B981',navy:'#172B4D'}}}}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:'Noto Sans Thai',sans-serif;background:#f5f5f8;color:#172033}button,input,textarea{font:inherit}
-.gradient-text{background:linear-gradient(100deg,#7026A8 5%,#3987C9 48%,#12B981 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.gradient-line{background:linear-gradient(100deg,#7026A8,#3987C9,#12B981)}
-.app-shell{min-height:100vh}.topbar{height:66px;background:#fff;border-bottom:1px solid #e9e6ef;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:30}
-.brand-mark{font-weight:900;letter-spacing:-1px;font-size:22px}.brand-mark span{color:#7026A8}
-.layout{display:grid;grid-template-columns:248px minmax(0,1fr) 300px;gap:18px;padding:20px;max-width:1900px;margin:auto}
-.panel{background:#fff;border:1px solid #eae7ef;border-radius:18px;box-shadow:0 8px 28px rgba(34,22,55,.045)}
-.slide-list,.edit-panel{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 104px);overflow:auto;padding:16px}
-.section-label{font-size:10px;font-weight:900;letter-spacing:.16em;color:#9892a3;margin:3px 4px 14px}
-.thumb{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:9px;border:1px solid transparent;border-radius:12px;background:white;margin-bottom:7px}
-.thumb.active{background:#f7f1fc;border-color:#d9c5ec}.thumb-num{width:42px;height:31px;border-radius:8px;background:#f0e8f7;color:#7026A8;font-size:12px;font-weight:900;display:grid;place-items:center;flex-shrink:0}
-.thumb-name{font-size:11px;font-weight:800;line-height:1.35}.thumb-sub{font-size:9px;color:#96909f;margin-top:3px}
-.canvas-area{min-width:0}.canvas-head{display:flex;justify-content:space-between;align-items:center;margin:0 3px 12px}.slide-frame{width:100%;aspect-ratio:16/9;background:white;border-radius:18px;overflow:hidden;box-shadow:0 18px 55px rgba(30,20,50,.10);border:1px solid #ebe8f0;position:relative}
-.slide-canvas{width:100%;height:100%;position:relative;overflow:hidden;background:white;padding:5.3% 6%;display:flex;flex-direction:column}
-.slide-kicker{font-size:clamp(8px,.85vw,14px);font-weight:900;letter-spacing:.12em;color:#7026A8;text-transform:uppercase}
-.slide-heading{font-size:clamp(25px,3.45vw,60px);line-height:1.2;letter-spacing:-.04em;font-weight:900;margin:1.4% 0 1.2%;color:#19243a}
-.slide-heading.cover{font-size:clamp(30px,4.4vw,74px);line-height:1.14}
-.slide-subtitle{font-size:clamp(11px,1.25vw,21px);line-height:1.55;color:#465064;font-weight:600}
-.slide-detail{font-size:clamp(9px,.95vw,16px);line-height:1.6;color:#788091;margin-top:1.1%}
-.slide-footer{position:absolute;left:6%;right:6%;bottom:3%;display:flex;justify-content:space-between;align-items:center;color:#9a96a2;font-size:clamp(7px,.65vw,11px)}
-.cover-layout{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 3% 3%}
-.cover-title{font-size:clamp(29px,4.6vw,78px);line-height:1.17;font-weight:900;letter-spacing:-.045em;max-width:94%;margin:2% auto}
-.cover-sub{font-size:clamp(12px,1.35vw,22px);font-weight:800;color:#242b39;margin-top:1.3%}
-.cover-detail{font-size:clamp(10px,1vw,17px);color:#81818b;margin-top:1%}
-.soft-orb{position:absolute;width:34%;aspect-ratio:1;border-radius:50%;filter:blur(55px);opacity:.13;pointer-events:none}
-.content-row{display:grid;grid-template-columns:1fr 1fr;gap:4%;height:100%;align-items:center;margin-top:2%}
-.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;height:100%;align-items:center;margin-top:2%}
-.info-card{border:1px solid #eeeaf3;border-radius:16px;padding:5%;height:100%;background:linear-gradient(145deg,#fff,#fcfbfd);display:flex;flex-direction:column;justify-content:center}
-.card-icon{width:clamp(34px,4vw,62px);height:clamp(34px,4vw,62px);border-radius:15px;background:#f3eafa;color:#7026A8;display:grid;place-items:center;font-size:clamp(19px,2.2vw,34px);margin-bottom:7%}
-.card-title{font-size:clamp(12px,1.3vw,22px);font-weight:900;color:#20283a}.card-text{font-size:clamp(9px,.9vw,15px);line-height:1.6;color:#788091;margin-top:5%}
-.workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4%;align-items:stretch;height:100%;margin-top:2%}
-.workflow-card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;padding:5% 4%;border-radius:17px;background:#fff;border:1px solid #eeeaf3}
-.workflow-no{width:clamp(30px,3.5vw,52px);height:clamp(30px,3.5vw,52px);border-radius:14px;background:#f2e8fa;color:#7026A8;font-size:clamp(12px,1.2vw,19px);font-weight:900;display:grid;place-items:center;margin-bottom:10%}
-.workflow-title{font-size:clamp(11px,1.2vw,19px);font-weight:900;line-height:1.3}.workflow-desc{font-size:clamp(8px,.85vw,14px);line-height:1.5;color:#7b8290;margin-top:7%}
-.workflow-arrow{position:absolute;right:-11%;top:47%;font-size:clamp(15px,2vw,30px);color:#12B981;z-index:2}
-.comparison{display:grid;grid-template-columns:1fr 1fr;gap:3%;height:100%;margin-top:2%}
-.compare-col{border-radius:17px;padding:5%;background:#faf9fb;border:1px solid #eeeaf3}
-.compare-col.after{background:linear-gradient(145deg,#f9f4ff,#f0fcf7);border-color:#e7deef}
-.compare-title{font-size:clamp(15px,1.7vw,27px);font-weight:900;margin-bottom:6%}
-.compare-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:3.5% 0;border-bottom:1px solid #e8e4ed;font-size:clamp(9px,.95vw,16px);color:#6f7480}
-.compare-row strong{font-size:clamp(15px,1.7vw,28px);font-weight:900;text-align:right}
-.metric-hero{font-size:clamp(23px,3vw,50px);line-height:1.1;font-weight:900}
-.timeline-wrap{display:flex;align-items:center;justify-content:space-between;gap:2%;height:100%;margin-top:2%;position:relative}
-.timeline-wrap:before{content:'';position:absolute;left:7%;right:7%;top:31%;height:5px;border-radius:99px;background:linear-gradient(90deg,#7026A8,#388ac2,#12B981)}
-.timeline-step{position:relative;z-index:1;width:31%;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 2%}
-.timeline-dot{width:clamp(30px,4vw,58px);height:clamp(30px,4vw,58px);border:5px solid white;outline:2px solid #9a67c1;background:linear-gradient(130deg,#7026A8,#12B981);border-radius:50%;margin-top:18%;margin-bottom:9%}
-.timeline-step h3{font-size:clamp(11px,1.25vw,20px);font-weight:900}.timeline-step p{font-size:clamp(8px,.85vw,14px);line-height:1.55;color:#788091;margin-top:5%}
-.image-drop{border:2px dashed #cfc5dc;border-radius:15px;background:linear-gradient(145deg,#fbf8ff,#f5fffb);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;position:relative;min-height:65px}
-.image-drop img{width:100%;height:100%;object-fit:contain;background:#fff;position:absolute;inset:0}
-.image-hint{text-align:center;color:#877c94;font-size:clamp(8px,.8vw,13px);padding:10px}.image-hint b{display:block;color:#514461;font-size:clamp(10px,1vw,16px);margin-bottom:5px}
-.closing-layout{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 4%}
-.closing-mark{font-size:clamp(17px,2vw,32px);font-weight:900;color:#172b4d;margin-bottom:3%}
-.closing-title{font-size:clamp(24px,3.6vw,60px);line-height:1.25;font-weight:900;max-width:92%}
-.closing-qr{width:clamp(65px,9vw,135px);height:clamp(65px,9vw,135px);margin-top:3%;border-radius:12px}
-.editor-label{font-size:11px;font-weight:800;color:#5f586c;margin:0 0 6px;display:block}.editor-field{margin-bottom:15px}
-.editor-field input,.editor-field textarea{width:100%;border:1px solid #e8e3ed;border-radius:10px;padding:10px 11px;font-size:12px;outline:none;background:#fff}
-.editor-field textarea{min-height:76px;resize:vertical;line-height:1.5}.editor-field input:focus,.editor-field textarea:focus{border-color:#a879ca;box-shadow:0 0 0 3px #7026a812}
-.btn{border:1px solid #e5e0e9;border-radius:11px;padding:9px 13px;font-size:12px;font-weight:800;background:#fff;color:#51485f;transition:.15s}.btn:hover{border-color:#b99bd0;transform:translateY(-1px)}.btn-primary{background:linear-gradient(100deg,#7026A8,#12B981);color:white;border:0}.btn-dark{background:#17243b;color:white;border:0}
-.present-overlay{position:fixed;inset:0;background:#fff;z-index:100;display:none}.present-overlay.active{display:block}.present-overlay .slide-canvas{padding:5vh 6vw}.present-overlay .slide-heading{font-size:clamp(40px,5.2vw,88px)}.present-overlay .slide-heading.cover{font-size:clamp(44px,6.2vw,104px)}.present-overlay .slide-subtitle{font-size:clamp(17px,1.7vw,28px)}.present-overlay .slide-detail{font-size:clamp(14px,1.2vw,21px)}
-.pres-controls{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;padding:9px 14px;background:#ffffffed;border:1px solid #ece8f0;box-shadow:0 8px 30px #0001;border-radius:99px}
-.pres-controls button{border:0;background:transparent;padding:5px 9px;color:#51445e;font-weight:900}.pres-count{font-size:12px;font-weight:900;min-width:45px;text-align:center}.progress{height:4px;position:absolute;top:0;left:0;background:linear-gradient(90deg,#7026A8,#12B981);transition:width .2s}
-@media(max-width:1100px){.layout{grid-template-columns:210px minmax(0,1fr)}.edit-panel{grid-column:1/-1;position:static;max-height:none}.slide-list{top:82px}}
-@media(max-width:700px){.topbar{padding:0 12px;height:58px}.layout{display:flex;flex-direction:column;padding:10px;gap:12px}.slide-list{position:static;max-height:none;display:flex;overflow:auto;gap:6px;padding:9px}.section-label{display:none}.thumb{min-width:155px;margin:0}.slide-frame{border-radius:10px}.canvas-head{font-size:11px}.edit-panel{position:static;max-height:none}.slide-canvas{padding:5%}.slide-footer{left:5%;right:5%}.present-overlay .slide-canvas{padding:6vw 5vw}.workflow{gap:1%}.workflow-card{padding:3% 2%}}
-body.is-presenting{overflow:hidden}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="description" content="Smart Classroom Service Platform (DENT Smart Service) — งานนำเสนอ CMU KM Day 2026 ฝ่ายโสตศึกษา คณะทันตแพทยศาสตร์ มหาวิทยาลัยเชียงใหม่" />
+  <title>Smart Classroom Service Platform (DENT Smart Service) — CMU KM Day 2026</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237C3AED'/%3E%3Cstop offset='100%25' stop-color='%2310B981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='20' y='13' width='24' height='38' rx='3' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='37' cy='33' r='2.5' fill='%23fff'/%3E%3Cpath d='M14 51h36' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', '"Noto Sans Thai"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+              thai: ['"Noto Sans Thai"', '"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+            },
+            colors: {
+              brand: {
+                purple: '#7C3AED',
+                blue: '#2563EB',
+                cyan: '#06B6D4',
+                emerald: '#10B981',
+                navy: '#0F294A'
+              }
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-pure: #FFFFFF;
+      --ink-primary: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+      --line-subtle: #E2E8F0;
+      --grad-brand: linear-gradient(96deg, #7C3AED 0%, #3B82F6 44%, #06B6D4 68%, #10B981 100%);
+      --grad-brand-soft: linear-gradient(96deg, rgba(124, 58, 237, 0.10) 0%, rgba(6, 182, 212, 0.08) 55%, rgba(16, 185, 129, 0.12) 100%);
+      --focus-ring: #7C3AED;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-pure);
+      color: var(--ink-primary);
+      font-family: "Plus Jakarta Sans", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    /* High-contrast accessible focus ring */
+    :focus-visible {
+      outline: 2.5px solid var(--focus-ring);
+      outline-offset: 3px;
+      border-radius: 10px;
+    }
+
+    /* Screen-reader only utility */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Brand gradient text */
+    .text-gradient {
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Top fixed progress bar (compositor-only scaleX) */
+    .top-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: rgba(148, 163, 184, 0.16);
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .top-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--grad-brand);
+      transform-origin: left center;
+      transform: scaleX(0.1667);
+      will-change: transform;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .top-progress-fill {
+        transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+    }
+
+    /* Main stage & slides */
+    .presentation-stage {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      min-height: 100vh;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(24px, 3.8vh, 48px) clamp(24px, 5vw, 80px) clamp(84px, 11vh, 108px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .slide {
+        transform: translate3d(24px, 0, 0);
+        transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+                    visibility 0s linear 420ms;
+      }
+      .slide.from-left {
+        transform: translate3d(-24px, 0, 0);
+      }
+      .slide.is-active {
+        transform: translate3d(0, 0, 0);
+        transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+                    visibility 0s linear 0s;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide {
+        transform: none;
+        transition: opacity 140ms ease, visibility 0s linear 140ms;
+      }
+      .slide.is-active {
+        transition: opacity 140ms ease, visibility 0s linear 0s;
+      }
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .slide-title {
+      font-size: clamp(1.65rem, 3.1vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+      margin: 0;
+    }
+
+    /* Slide 1 delicate pastel aura */
+    .aura-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(80px);
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes auraFloatA {
+        0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+        50% { transform: translate3d(18px, -14px, 0) scale(1.06); }
+      }
+      @keyframes auraFloatB {
+        0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+        50% { transform: translate3d(-16px, 14px, 0) scale(1.05); }
+      }
+      .aura-a { animation: auraFloatA 14s ease-in-out infinite; }
+      .aura-b { animation: auraFloatB 16s ease-in-out infinite; }
+    }
+
+    /* Interactive pillar / node hover micro-interactions */
+    .interactive-card {
+      background: transparent;
+      border: 1.5px solid transparent;
+      border-radius: 22px;
+      cursor: pointer;
+      text-align: center;
+      min-inline-size: 44px;
+      min-block-size: 44px;
+      position: relative;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .interactive-card {
+        transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+                    background-color 220ms ease,
+                    border-color 220ms ease,
+                    box-shadow 240ms ease;
+      }
+      .interactive-card:hover,
+      .interactive-card:focus-visible {
+        transform: translateY(-4px);
+      }
+    }
+
+    .interactive-card:hover,
+    .interactive-card:focus-visible {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(124, 58, 237, 0.22);
+      box-shadow: 0 16px 36px -14px rgba(124, 58, 237, 0.16), 0 6px 18px -10px rgba(16, 185, 129, 0.14);
+    }
+
+    .interactive-card.is-spotlight {
+      background: #FFFFFF;
+      border-color: rgba(124, 58, 237, 0.38);
+      box-shadow: 0 18px 40px -14px rgba(124, 58, 237, 0.22), 0 0 0 4px rgba(124, 58, 237, 0.08);
+    }
+
+    /* Slide 2 tangled SVG wave animations */
+    .chaos-strand {
+      fill: none;
+      stroke: #CBD5E1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke 260ms ease, opacity 260ms ease;
+    }
+
+    .pain-stage[data-hover="0"] .chaos-left,
+    .pain-stage[data-hover="1"] .chaos-strand,
+    .pain-stage[data-hover="2"] .chaos-right {
+      stroke: url(#painHoverGrad);
+      opacity: 0.9;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes chaosFlow {
+        0% { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: -120; }
+      }
+      @keyframes chaosDrift {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-3px); }
+      }
+      .chaos-animated {
+        stroke-dasharray: 280 20;
+        animation: chaosFlow 12s linear infinite;
+      }
+      .chaos-drift-a {
+        animation: chaosDrift 6s ease-in-out infinite;
+      }
+      .chaos-drift-b {
+        animation: chaosDrift 7.5s ease-in-out infinite reverse;
+      }
+    }
+
+    /* Slide 3 workflow sinusoidal SVG animation */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes wavePulse {
+        0% { stroke-dashoffset: 240; }
+        100% { stroke-dashoffset: 0; }
+      }
+      .wave-energy {
+        stroke-dasharray: 26 214;
+        animation: wavePulse 3.6s linear infinite;
+      }
+      .wave-energy-delay {
+        stroke-dasharray: 26 214;
+        animation: wavePulse 3.6s linear infinite;
+        animation-delay: -1.8s;
+      }
+    }
+
+    /* Slide 4 animated progress bars (compositor scaleX) */
+    .impact-bar-track {
+      width: 100%;
+      max-width: 240px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #F1F5F9;
+      overflow: hidden;
+      margin: 6px auto 0;
+    }
+
+    .impact-bar-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      background: var(--grad-brand);
+      transform-origin: left center;
+      transform: scaleX(1);
+      will-change: transform;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .slide:not(.is-active) .impact-bar-fill {
+        transform: scaleX(0.05);
+      }
+      .slide.is-active .impact-bar-fill {
+        transform: scaleX(1);
+        transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+      }
+    }
+
+    /* Slide 4 Before/After focus dim states */
+    .impact-table[data-focus="before"] .col-after {
+      opacity: 0.28;
+    }
+    .impact-table[data-focus="after"] .col-before {
+      opacity: 0.28;
+    }
+    .col-before, .col-after {
+      transition: opacity 260ms ease;
+    }
+
+    /* Slide 5 upward arrow glow & subtle motion */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes kmPulse {
+        0% { stroke-dashoffset: 260; }
+        100% { stroke-dashoffset: 0; }
+      }
+      .km-flow {
+        stroke-dasharray: 34 226;
+        animation: kmPulse 4s linear infinite;
+      }
+      @keyframes nodeHalo {
+        0%, 100% { transform: scale(1); opacity: 0.32; }
+        50% { transform: scale(1.12); opacity: 0.16; }
+      }
+      .km-halo {
+        animation: nodeHalo 3.6s ease-in-out infinite;
+      }
+    }
+
+    /* Motion Pause state (WCAG 2.2.2) */
+    html[data-motion-paused="true"] .aura-a,
+    html[data-motion-paused="true"] .aura-b,
+    html[data-motion-paused="true"] .chaos-animated,
+    html[data-motion-paused="true"] .chaos-drift-a,
+    html[data-motion-paused="true"] .chaos-drift-b,
+    html[data-motion-paused="true"] .wave-energy,
+    html[data-motion-paused="true"] .wave-energy-delay,
+    html[data-motion-paused="true"] .km-flow,
+    html[data-motion-paused="true"] .km-halo,
+    html[data-motion-paused="true"] .live-dot-pulse {
+      animation-play-state: paused !important;
+    }
+
+    /* Floating Bottom Control Bar */
+    .control-bar {
+      position: fixed;
+      bottom: clamp(12px, 2.2vh, 22px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
+      max-width: calc(100vw - 20px);
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-inline-size: 36px;
+      min-block-size: 36px;
+      padding: 0 9px;
+      border: 0;
+      border-radius: 9999px;
+      background: transparent;
+      color: #334155;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease;
+    }
+
+    #slide-counter {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      background: #F1F5F9;
+      color: #0F172A;
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.34;
+      cursor: not-allowed;
+    }
+
+    .ctrl-btn[aria-pressed="true"] {
+      background: rgba(124, 58, 237, 0.10);
+      color: #6D28D9;
+    }
+
+    .dot-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 24px;
+      min-block-size: 32px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      border-radius: 9999px;
+    }
+
+    .dot-visual {
+      display: block;
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #CBD5E1;
+      transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease;
+    }
+
+    .dot-btn:hover .dot-visual {
+      background: #94A3B8;
+    }
+
+    .dot-btn[aria-current="step"] .dot-visual {
+      width: 22px;
+      background: var(--grad-brand);
+    }
+
+    @media (pointer: coarse) {
+      .ctrl-btn {
+        min-inline-size: 42px;
+        min-block-size: 42px;
+      }
+      .dot-btn {
+        min-inline-size: 28px;
+        min-block-size: 40px;
+      }
+    }
+
+    /* =====================================================================
+       NATIVE <dialog> MODAL SYSTEM — MODERN WEB GUIDANCE COMPLIANT
+       - Never set display unconditionally on dialog; scope to dialog[open]
+       - overscroll-behavior: contain on dialog:modal & dialog::backdrop
+       - @starting-style + transition-behavior: allow-discrete + data-closing
+    ===================================================================== */
+    dialog.app-dialog {
+      margin: auto;
+      padding: 0;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      border-radius: 26px;
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      box-shadow: 0 32px 72px -18px rgba(15, 23, 42, 0.24), 0 8px 24px -8px rgba(124, 58, 237, 0.10);
+      max-width: min(92vw, 680px);
+      width: 100%;
+      max-height: min(88dvh, 760px);
+      overflow: hidden;
+      opacity: 0;
+      transition-property: opacity, transform, display, overlay;
+      transition-duration: 240ms;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      transition-behavior: allow-discrete;
+    }
+
+    dialog.app-dialog.dialog-wide {
+      max-width: min(94vw, 960px);
+      max-height: min(90dvh, 820px);
+    }
+
+    dialog.app-dialog.dialog-qr {
+      max-width: min(92vw, 480px);
+    }
+
+    dialog.app-dialog.dialog-lightbox {
+      max-width: min(95vw, 1140px);
+      max-height: min(92dvh, 880px);
+      background: #FFFFFF;
+    }
+
+    dialog.app-dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog.app-dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    :is(dialog.app-dialog[open]):where(:not([data-closing])) {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      dialog.app-dialog {
+        transform: translateY(10px) scale(0.97);
+      }
+      :is(dialog.app-dialog[open]):where(:not([data-closing])) {
+        @starting-style {
+          opacity: 0;
+          transform: translateY(12px) scale(0.96);
+        }
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      dialog.app-dialog {
+        transform: none;
+        transition-duration: 120ms;
+      }
+      :is(dialog.app-dialog[open]):where(:not([data-closing])) {
+        transform: none;
+        @starting-style {
+          opacity: 0;
+        }
+      }
+    }
+
+    dialog.app-dialog::backdrop {
+      background-color: rgba(15, 23, 42, 0);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+      transition-property: background-color, display, overlay;
+      transition-duration: 240ms;
+      transition-timing-function: ease;
+      transition-behavior: allow-discrete;
+    }
+
+    :is(dialog.app-dialog[open]):where(:not([data-closing]))::backdrop {
+      background-color: rgba(15, 23, 42, 0.42);
+      @starting-style {
+        background-color: rgba(15, 23, 42, 0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      dialog.app-dialog::backdrop {
+        transition-duration: 120ms;
+      }
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 24px 16px;
+      border-bottom: 1px solid #F1F5F9;
+      flex-shrink: 0;
+    }
+
+    .dialog-body {
+      padding: 20px 24px 24px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      flex: 1 1 auto;
+    }
+
+    .dialog-close-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 38px;
+      min-block-size: 38px;
+      border-radius: 9999px;
+      border: 1px solid #E2E8F0;
+      background: #FFFFFF;
+      color: #475569;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .dialog-close-btn:hover {
+      background: #F8FAFC;
+      color: #0F172A;
+      border-color: #CBD5E1;
+    }
+
+    /* Drag & drop gallery zone */
+    .drop-slot {
+      border: 1.5px dashed #CBD5E1;
+      border-radius: 18px;
+      background: #F8FAFC;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .drop-slot.is-dragover {
+      border-color: #7C3AED;
+      background: rgba(124, 58, 237, 0.05);
+    }
+
+    /* Crisp QR rendering */
+    .qr-crisp {
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+    }
+
+    /* Responsive adjustments for compact heights (e.g., 1280x720) */
+    @media (max-height: 760px) and (min-width: 900px) {
+      .slide {
+        padding-top: 20px;
+        padding-bottom: 80px;
+      }
+      .slide-title {
+        font-size: clamp(1.45rem, 2.55vw, 2.25rem);
+      }
+      .s6-brand {
+        margin-bottom: 0.65rem !important;
+      }
+      .s6-door {
+        width: 2.5rem !important;
+        height: 2.5rem !important;
+        margin-bottom: 0.25rem !important;
+      }
+      .s6-headline {
+        font-size: clamp(1.65rem, 3.1vw, 2.65rem) !important;
+      }
+      .s6-qr-wrap {
+        margin-top: 0.9rem !important;
+      }
+      .s6-qr-btn {
+        padding: 0.75rem !important;
+      }
+      .s6-qr-img {
+        width: 8.25rem !important;
+        height: 8.25rem !important;
+      }
+      .s6-caption {
+        margin-top: 0.75rem !important;
+        font-size: 1rem !important;
+      }
+      .s6-footer {
+        margin-top: 0.65rem !important;
+      }
+      .km-canvas {
+        max-width: 1020px !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .slide {
+        padding: 20px 18px 88px;
+      }
+      .ctrl-label {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .control-bar {
+        gap: 2px;
+        padding: 4px 6px;
+      }
+      .ctrl-btn {
+        min-inline-size: 36px;
+        min-block-size: 36px;
+        padding: 0 7px;
+      }
+      #pagination-dots,
+      #btn-motion,
+      #btn-fullscreen {
+        display: none;
+      }
+    }
+  </style>
 </head>
-<body><div id="root"></div>
-<script type="text/babel">
-const {useState,useEffect,useRef}=React;
-const initialSlides=[
-{tag:'DENT SMART SERVICE',title:'Smart Classroom Service Platform',body:'ระบบบริการห้องเรียนผู้ช่วยอัจฉริยะ (One Stop Service, 24/7 AI + Human)',detail:'พร้อมระบบแจ้งปัญหา ติดตามสถานะแบบเรียลไทม์ และควบคุมอุปกรณ์อัตโนมัติด้วย IoT',footer:'ฝ่ายโสตศึกษา · คณะทันตแพทยศาสตร์ มหาวิทยาลัยเชียงใหม่',kind:'cover',image:null},
-{tag:'01 / PAIN POINTS',title:'ปัญหาเดิมและผลกระทบ',body:'กระบวนการบริการที่ยังต้องพึ่งพาการทำงานด้วยมือ ทำให้เกิดภาระงานซ้ำซ้อนและใช้ทรัพยากรเกินจำเป็น',detail:'ทั้งการตอบคำถาม การเปิด–ปิดอุปกรณ์ และการเดินทางไปแก้ไขปัญหาหน้างาน',footer:'DENT Smart Service · Pain Points',kind:'pain',image:null},
-{tag:'02 / 4-STEP WORKFLOW',title:'สถาปัตยกรรมและนวัตกรรมบริการ',body:'เชื่อมโยง 4 กลไกให้ทำงานร่วมกัน ตั้งแต่การจองห้องจนถึงการให้บริการผ่าน AI',detail:'ระบบบริการแบบ One Stop Service ที่ทำงานต่อเนื่องระหว่าง AI และเจ้าหน้าที่',footer:'DENT Smart Service · Workflow',kind:'workflow',image:null},
-{tag:'03 / TRANSFORMATION IMPACT',title:'ผลลัพธ์เชิงประจักษ์',body:'เปลี่ยนจากการให้บริการแบบเดิม สู่ระบบอัตโนมัติและบริการที่เข้าถึงได้ตลอดเวลา',detail:'ผลลัพธ์ตามข้อมูลที่นำเสนอในโครงการ',footer:'DENT Smart Service · Transformation',kind:'impact',image:null},
-{tag:'04 / KM & NEXT STEPS',title:'การจัดการความรู้และการขยายผล',body:'รวบรวมองค์ความรู้จากการพัฒนาระบบ เพื่อนำไปสู่การถ่ายทอดและต่อยอดในระดับองค์กร',detail:'Knowledge Management → Next Step (Scaling Model) → CMU KM Expo 2026',footer:'DENT Smart Service · KM & Next Steps',kind:'timeline',image:null},
-{tag:'DENT CMU CLASSROOM',title:'ยกระดับการศึกษาด้วยการผสาน AI, IoT และ KM อย่างไร้รอยต่อ',body:'DENT Classroom · Smart Service Platform',detail:'สแกนเพื่อดูคู่มือและทดลองใช้งาน LINE OA อัจฉริยะ',footer:'ฝ่ายโสตศึกษา คณะทันตแพทยศาสตร์ มหาวิทยาลัยเชียงใหม่',kind:'closing',image:null}
-];
-const workflowData=[['01','Web Booking','จองห้องเรียนผ่านระบบรวมศูนย์'],['02','IoT Home Assistant','เปิด–ปิดอุปกรณ์อัตโนมัติตามเวลาที่จอง'],['03','Control Center','ติดตามสถานะและสั่งการแก้ไขจากระยะไกล'],['04','LINE OA + AI RAG','AI Chatbot คัดกรองและตอบคำถาม 24 ชั่วโมง']];
-const App=()=>{
- const [slides,setSlides]=useState(()=>{try{return JSON.parse(localStorage.getItem('dent-slide-data'))||initialSlides}catch(e){return initialSlides}});
- const [active,setActive]=useState(0),[present,setPresent]=useState(false),[saved,setSaved]=useState(true),[lightbox,setLightbox]=useState(null);
- const fileRef=useRef(null);const current=slides[active];
- useEffect(()=>{localStorage.setItem('dent-slide-data',JSON.stringify(slides));setSaved(true)},[slides]);
- useEffect(()=>{document.body.classList.toggle('is-presenting',present);return()=>document.body.classList.remove('is-presenting')},[present]);
- const patch=(key,value)=>setSlides(old=>old.map((s,i)=>i===active?{...s,[key]:value}:s));
- const move=(n)=>setActive(v=>Math.max(0,Math.min(slides.length-1,v+n)));
- useEffect(()=>{const onKey=e=>{if(lightbox){if(e.key==='Escape')setLightbox(null);return}if(!present)return;if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();move(1)}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();move(-1)}if(e.key==='Escape')setPresent(false)};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey)},[present,lightbox]);
- const upload=(key)=>{fileRef.current.dataset.key=key;fileRef.current.click()};
- const onFile=e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>10*1024*1024){alert('กรุณาเลือกภาพขนาดไม่เกิน 10 MB');return}const reader=new FileReader();reader.onload=()=>patch(fileRef.current.dataset.key,reader.result);reader.readAsDataURL(f);e.target.value=''};
- const reset=()=>{if(confirm('ต้องการคืนค่าเนื้อหาเริ่มต้นทั้ง 6 สไลด์หรือไม่?')){setSlides(initialSlides);setActive(0)}};
- const exportHTML=()=>{const blob=new Blob([document.documentElement.outerHTML.replace('const initialSlides=', 'const initialSlides=')],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='DENT-Smart-Service-Presentation.html';a.click();URL.revokeObjectURL(a.href)};
- const ImageSlot=({field='image',label='เพิ่มภาพประกอบ'})=><div className="image-drop w-full h-full" onClick={()=>current[field]?setLightbox(current[field]):upload(field)}>{current[field]?<img src={current[field]} alt={label}/>:<div className="image-hint"><b>＋ {label}</b>คลิกเพื่อเพิ่มภาพจากเครื่อง</div>}</div>;
- const Footer=()=> <div className="slide-footer"><span>{current.footer}</span><span>{String(active+1).padStart(2,'0')} / 06</span></div>;
- const slideBody=()=>{
-  if(current.kind==='cover')return <div className="cover-layout"><div className="soft-orb" style={{background:'#8a39c3',top:'15%',left:'20%'}}></div><div className="soft-orb" style={{background:'#25c99b',bottom:'5%',right:'18%'}}></div><div className="slide-kicker">{current.tag}</div><div className="cover-title gradient-text">{current.title}</div><div className="cover-sub">{current.body}</div><div className="cover-detail">{current.detail}</div><div style={{width:'38%',height:'18%',marginTop:'3%'}}><ImageSlot label="ภาพหน้าจอหรือภาพห้องเรียน"/></div></div>;
-  if(current.kind==='pain')return <><div className="slide-kicker">{current.tag}</div><div className="slide-heading gradient-text">{current.title}</div><div className="slide-subtitle">{current.body}</div><div className="slide-detail">{current.detail}</div><div className="three-col flex-1"><div className="info-card"><div className="card-icon">?</div><div className="card-title">Repetitive Tasks</div><div className="card-text">คำถามซ้ำซ้อน และไม่สามารถตอบนอกเวลาราชการ</div></div><div className="info-card"><div className="card-icon">⌁</div><div className="card-title">Manual Operations</div><div className="card-text">เจ้าหน้าที่ต้องเดินเปิด–ปิดอุปกรณ์ตามห้องต่าง ๆ ด้วยตนเอง</div></div><div className="info-card"><div className="card-icon">◷</div><div className="card-title">Wasted Resources</div><div className="card-text">สิ้นเปลืองพลังงานและเสียเวลาเดินทางไปแก้ไขปัญหาหน้างาน</div></div></div></>;
-  if(current.kind==='workflow')return <><div className="slide-kicker">{current.tag}</div><div className="slide-heading gradient-text">{current.title}</div><div className="slide-subtitle">{current.body}</div><div className="slide-detail">{current.detail}</div><div className="workflow flex-1">{workflowData.map((x,i)=><div className="workflow-card" key={x[0]}><div className="workflow-no">{x[0]}</div><div className="card-icon">{['▤','⌂','◎','▣'][i]}</div><div className="workflow-title">{x[1]}</div><div className="workflow-desc">{x[2]}</div>{i<3&&<div className="workflow-arrow">→</div>}</div>)}</div></>;
-  if(current.kind==='impact')return <><div className="slide-kicker">{current.tag}</div><div className="slide-heading gradient-text">{current.title}</div><div className="slide-subtitle">{current.body}</div><div className="slide-detail">{current.detail}</div><div className="comparison flex-1"><div className="compare-col"><div className="compare-title text-gray-400">Before <span className="font-medium">(อดีต)</span></div><div className="compare-row"><span>การควบคุม</span><strong className="text-gray-400">0%</strong></div><div className="compare-row"><span>เวลาให้บริการ</span><strong className="text-gray-400">เฉพาะเวลาราชการ</strong></div><div className="compare-row"><span>การแก้ปัญหา</span><strong className="text-gray-400">เดินไปหน้างาน</strong></div><div className="compare-row"><span>ทรัพยากร</span><strong className="text-gray-400">สูญเสียพลังงาน</strong></div></div><div className="compare-col after"><div className="compare-title gradient-text">After <span className="font-medium text-green-600">(ปัจจุบัน)</span></div><div className="compare-row"><span>การควบคุม (Automation)</span><strong className="gradient-text">100%</strong></div><div className="compare-row"><span>เวลาให้บริการ</span><strong className="gradient-text">24 ชั่วโมง</strong></div><div className="compare-row"><span>การแก้ปัญหา</span><strong className="gradient-text">Remote Control</strong></div><div className="compare-row"><span>ทรัพยากร (Energy)</span><strong className="gradient-text">ประหยัดไฟฟ้า</strong></div></div></div></>;
-  if(current.kind==='timeline')return <><div className="slide-kicker">{current.tag}</div><div className="slide-heading gradient-text">{current.title}</div><div className="slide-subtitle">{current.body}</div><div className="slide-detail">{current.detail}</div><div className="timeline-wrap flex-1"><div className="timeline-step"><div className="timeline-dot"></div><h3>Knowledge Management</h3><p>รวบรวม Data คู่มือการใช้งาน และ Best Practice เข้าสู่ระบบ AI (RAG)</p></div><div className="timeline-step"><div className="timeline-dot"></div><h3>Next Step (Scaling Model)</h3><p>สรุปองค์ความรู้เป็นต้นแบบ ถ่ายทอดและขยายผลสู่คณะและหน่วยงานอื่น</p></div><div className="timeline-step"><div className="timeline-dot"></div><h3>CMU KM Expo 2026</h3><p>ต่อยอดการใช้งานและเผยแพร่ผลลัพธ์ในระดับมหาวิทยาลัย</p></div></div></>;
-  return <div className="closing-layout"><div className="closing-mark">▯ <span className="gradient-text">DENT CMU Classroom</span></div><div className="closing-title gradient-text">{current.title}</div><div className="cover-sub">{current.body}</div><div className="closing-qr"><ImageSlot label="เพิ่ม QR Code"/></div><div className="cover-detail">{current.detail}</div></div>;
- };
- const Slide=()=> <div className="slide-canvas">{slideBody()}{current.image && current.kind!=="cover" && current.kind!=="closing" && <div style={{position:"absolute",right:"6%",bottom:"8%",width:"13%",height:"16%",zIndex:5,borderRadius:10,overflow:"hidden",boxShadow:"0 4px 18px #24154b22"}}><img src={current.image} onClick={()=>setLightbox(current.image)} style={{width:"100%",height:"100%",objectFit:"cover",cursor:"zoom-in"}} /></div>}<Footer/></div>;
- return <div className="app-shell">
- <header className="topbar"><div className="brand-mark">Slide<span>Present</span><small className="ml-2 text-[10px] text-gray-400 font-semibold tracking-normal">REACT STUDIO</small></div><div className="flex items-center gap-2"><span className="hidden md:inline text-[10px] text-gray-400">{saved?'บันทึกอัตโนมัติแล้ว ✓':'กำลังบันทึก…'}</span><button className="btn hidden sm:block" onClick={reset}>คืนค่าเริ่มต้น</button><button className="btn btn-primary" onClick={()=>setPresent(true)}>▶ Present</button></div></header>
- <main className="layout">
- <aside className="panel slide-list"><div className="section-label">PRESENTATION · 06 SLIDES</div>{slides.map((s,i)=><button key={i} className={'thumb '+(i===active?'active':'')} onClick={()=>setActive(i)}><span className="thumb-num">{String(i+1).padStart(2,'0')}</span><span><div className="thumb-name">{s.title}</div><div className="thumb-sub">SLIDE {i+1}</div></span></button>)}<div className="border-t border-gray-100 pt-3 mt-3"><button className="btn w-full" onClick={exportHTML}>↓ Export HTML</button><p className="text-[9px] leading-relaxed text-gray-400 mt-2">ดาวน์โหลดสำเนางานนำเสนอ</p></div></aside>
- <section className="canvas-area"><div className="canvas-head"><div><div className="text-[10px] font-black tracking-[.16em] text-gray-400">CANVAS MODE</div><div className="text-xs text-gray-500">เลือกสไลด์เพื่อแก้ไข · คลิกภาพเพื่อเพิ่มหรือขยาย</div></div><div className="text-xs font-bold text-gray-400">{String(active+1).padStart(2,'0')} / 06</div></div><div className="slide-frame"><Slide/></div><div className="flex justify-center items-center gap-2 mt-4"><button className="btn" onClick={()=>move(-1)} disabled={active===0}>← ก่อนหน้า</button><button className="btn" onClick={()=>move(1)} disabled={active===slides.length-1}>ถัดไป →</button><span className="text-[10px] text-gray-400 ml-2 hidden sm:inline">ใช้ปุ่มลูกศรในโหมด Present</span></div></section>
- <aside className="panel edit-panel"><div className="flex justify-between items-center mb-4"><div><div className="section-label !m-0">EDIT CONTENT</div><div className="font-extrabold text-sm">แก้ไขสไลด์</div></div><span className="text-xs font-black text-purple-700">{String(active+1).padStart(2,'0')}</span></div>
- <div className="editor-field"><label className="editor-label">หัวข้อ / ชื่อสไลด์</label><textarea value={current.title} onChange={e=>patch('title',e.target.value)} /></div>
- <div className="editor-field"><label className="editor-label">ข้อความหลัก</label><textarea value={current.body} onChange={e=>patch('body',e.target.value)} /></div>
- <div className="editor-field"><label className="editor-label">ข้อความเสริม</label><textarea value={current.detail} onChange={e=>patch('detail',e.target.value)} /></div>
- <div className="editor-field"><label className="editor-label">ข้อความส่วนท้าย</label><input value={current.footer} onChange={e=>patch('footer',e.target.value)} /></div>
- <div className="border-t border-gray-100 pt-4"><div className="editor-label mb-2">ภาพประกอบ / QR Code</div><button className="btn w-full" onClick={()=>upload(current.kind==='closing'?'image':'image')}>＋ เพิ่ม / เปลี่ยนภาพ</button>{current.image&&<button className="btn w-full mt-2" onClick={()=>patch('image',null)}>นำภาพออก</button>}<p className="text-[10px] text-gray-400 leading-relaxed mt-2">คลิกกรอบภาพบนสไลด์เพื่อเพิ่มภาพจากเครื่อง ภาพจะถูกบันทึกไว้ในเบราว์เซอร์นี้</p></div>
- </aside></main>
- <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={onFile}/>
- {present&&<div className="present-overlay active"><div className="progress" style={{width:((active+1)/slides.length*100)+'%'}}></div><Slide/><div className="pres-controls"><button onClick={()=>move(-1)}>←</button><span className="pres-count">{active+1} / {slides.length}</span><button onClick={()=>move(1)}>→</button><button onClick={()=>setPresent(false)} title="ออกจากการนำเสนอ">✕</button></div></div>}
- {lightbox&&<div className="fixed inset-0 z-[120] bg-black/90 flex items-center justify-center p-6" onClick={()=>setLightbox(null)}><button className="absolute top-5 right-5 text-white text-xl">✕</button><img src={lightbox} className="max-w-full max-h-full object-contain" /></div>}
- </div>;
-};
-ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
-</script></body></html>
+<body>
+  <!-- Fixed Top Neon Gradient Progress Bar -->
+  <header aria-label="ความคืบหน้าการนำเสนอ">
+    <div class="top-progress-track" aria-hidden="true">
+      <div id="top-progress-fill" class="top-progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Centralized Live Region (always outside inert/hidden slides) -->
+  <div id="slide-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Main Presentation Stage -->
+  <main id="presentation-stage" class="presentation-stage" aria-label="งานนำเสนอ Smart Classroom Service Platform (DENT Smart Service)">
+
+    <!-- =================================================================
+         SLIDE 1: TITLE & HOOK (Faithful to PDF Page 1)
+    ================================================================== -->
+    <section id="slide-1" class="slide is-active" data-slide="1" data-title="Smart Classroom Service Platform (DENT Smart Service)" aria-roledescription="slide" aria-label="สไลด์ 1 จาก 6: Smart Classroom Service Platform (DENT Smart Service)">
+      <!-- Delicate soft pastel aura accents (PDF Page 1 style, pure white base) -->
+      <div class="aura-orb aura-a" aria-hidden="true" style="width:min(40vw,460px);height:min(40vw,460px);top:10%;left:18%;background:radial-gradient(circle, rgba(167,139,250,0.22) 0%, rgba(56,189,248,0.14) 55%, rgba(255,255,255,0) 75%);"></div>
+      <div class="aura-orb aura-b" aria-hidden="true" style="width:min(42vw,480px);height:min(42vw,480px);bottom:12%;right:16%;background:radial-gradient(circle, rgba(52,211,153,0.20) 0%, rgba(244,114,182,0.10) 55%, rgba(255,255,255,0) 75%);"></div>
+
+      <div class="slide-inner items-center justify-center text-center relative z-10 py-2">
+        <!-- Subtle Top Pill -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-200/70 bg-white/85 shadow-sm mb-5 sm:mb-7">
+          <span class="live-dot-pulse inline-block w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+          <span class="text-xs sm:text-sm font-bold tracking-wider uppercase text-slate-700">KM DAY 2026 &bull; นำเสนอ 5 นาที</span>
+        </div>
+
+        <!-- Centered Gradient Headline (Matches PDF Page 1 — crisp 2 balanced lines on desktop) -->
+        <h1 class="text-gradient font-extrabold tracking-tight leading-[1.15] max-w-6xl px-2" style="font-size: clamp(1.95rem, 4.35vw, 4.05rem);">
+          <span class="md:whitespace-nowrap">Smart Classroom Service</span><br />
+          <span class="md:whitespace-nowrap">Platform (DENT Smart Service)</span>
+        </h1>
+
+        <!-- Bold Dark Subtitle -->
+        <p class="mt-4 sm:mt-6 font-bold text-slate-900 max-w-4xl leading-snug" style="font-size: clamp(1.05rem, 1.8vw, 1.55rem);">
+          ระบบบริการห้องเรียนผู้ช่วยอัจฉริยะ (One Stop Service, 24/7 AI + Human)
+        </p>
+
+        <!-- Supporting Line -->
+        <p class="mt-2.5 sm:mt-3 text-slate-500 font-medium max-w-3xl leading-relaxed" style="font-size: clamp(0.92rem, 1.25vw, 1.15rem);">
+          พร้อมระบบแจ้งปัญหา ติดตามสถานะแบบเรียลไทม์ และควบคุมอุปกรณ์อัตโนมัติด้วย IoT
+        </p>
+
+        <!-- Subtle Compact Interactive Floating Stat Badges (1 single desktop row) -->
+        <div class="mt-7 sm:mt-9 flex flex-wrap lg:flex-nowrap items-center justify-center gap-2.5 sm:gap-3 max-w-6xl">
+          <button type="button" class="interactive-card !rounded-full px-3.5 py-2 bg-white/90 !border-slate-200/80 shadow-sm flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700 whitespace-nowrap" data-open-detail="stat-rooms">
+            <span class="w-2 h-2 rounded-full bg-purple-600 shrink-0" aria-hidden="true"></span>
+            <span class="font-extrabold text-slate-900">12 ห้อง</span>
+            <span class="hidden sm:inline text-slate-500">ห้องบรรยาย + สตูดิโอ</span>
+          </button>
+          <button type="button" class="interactive-card !rounded-full px-3.5 py-2 bg-white/90 !border-slate-200/80 shadow-sm flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700 whitespace-nowrap" data-open-detail="stat-bookings">
+            <span class="w-2 h-2 rounded-full bg-blue-600 shrink-0" aria-hidden="true"></span>
+            <span class="font-extrabold text-slate-900">51,222 การจอง</span>
+            <span class="hidden sm:inline text-slate-500">ใช้งานจริง</span>
+          </button>
+          <button type="button" class="interactive-card !rounded-full px-3.5 py-2 bg-white/90 !border-slate-200/80 shadow-sm flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700 whitespace-nowrap" data-open-detail="stat-iot">
+            <span class="w-2 h-2 rounded-full bg-cyan-500 shrink-0" aria-hidden="true"></span>
+            <span class="font-extrabold text-slate-900">100% IoT Auto</span>
+            <span class="hidden sm:inline text-slate-500">±15 นาที</span>
+          </button>
+          <button type="button" class="interactive-card !rounded-full px-3.5 py-2 bg-white/90 !border-slate-200/80 shadow-sm flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700 whitespace-nowrap" data-open-detail="stat-ai">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true"></span>
+            <span class="font-extrabold text-slate-900">24/7 AI + Human</span>
+            <span class="hidden sm:inline text-slate-500">Multi-Agent RAG</span>
+          </button>
+        </div>
+
+        <!-- Organization Footer -->
+        <footer class="mt-8 sm:mt-12 text-xs sm:text-sm font-medium text-slate-400 tracking-wide">
+          ฝ่ายโสตศึกษา คณะทันตแพทยศาสตร์ มหาวิทยาลัยเชียงใหม่
+        </footer>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 2: ปัญหาเดิมและผลกระทบ (PAIN POINTS) (Faithful to PDF Page 2)
+    ================================================================== -->
+    <section id="slide-2" class="slide" data-slide="2" data-title="ปัญหาเดิมและผลกระทบ (Pain Points)" aria-roledescription="slide" aria-label="สไลด์ 2 จาก 6: ปัญหาเดิมและผลกระทบ (Pain Points)" inert>
+      <div class="slide-inner justify-between">
+        <!-- Header Row -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 sm:mb-6">
+          <h2 class="slide-title text-gradient">ปัญหาเดิมและผลกระทบ (Pain Points)</h2>
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 bg-slate-50 border border-slate-200/80 px-3 py-1 rounded-full">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            คลิกแต่ละหัวข้อเพื่อดูผลกระทบจริง
+          </span>
+        </div>
+
+        <!-- Visual-First 3 Pillars + Tangled Gray Chaotic SVG Wave Threads -->
+        <div id="pain-stage" class="pain-stage relative flex-1 flex items-center justify-center my-auto py-2">
+          <!-- Anchored wrapper so SVG wave threads align dead-center with the 3 icons -->
+          <div class="relative w-full">
+            <svg class="hidden md:block absolute inset-x-0 top-[24px] sm:top-[28px] w-full h-[155px] pointer-events-none z-0" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="painHoverGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#7C3AED" />
+                  <stop offset="50%" stop-color="#06B6D4" />
+                  <stop offset="100%" stop-color="#10B981" />
+                </linearGradient>
+              </defs>
+              <!-- Tangled Left Cluster (between Pillar 1 and Pillar 2 icons) -->
+              <g class="chaos-drift-a">
+                <path class="chaos-strand chaos-left chaos-animated" stroke-width="3" opacity="0.72" d="M 270 68 C 332 60, 354 148, 415 130 C 468 114, 442 26, 496 74 C 518 94, 530 100, 548 92" />
+                <path class="chaos-strand chaos-left chaos-animated" stroke-width="2.5" opacity="0.6" d="M 270 92 C 330 130, 368 32, 424 56 C 470 76, 444 162, 502 134 C 525 122, 534 108, 548 104" />
+                <path class="chaos-strand chaos-left" stroke-width="2.5" opacity="0.52" d="M 270 116 C 338 110, 362 72, 412 94 C 462 116, 476 48, 548 78" />
+                <path class="chaos-strand chaos-left" stroke-width="2" opacity="0.45" d="M 270 82 C 318 30, 378 164, 446 108 C 480 80, 512 128, 548 114" />
+              </g>
+              <!-- Tangled Right Cluster (between Pillar 2 and Pillar 3 icons) -->
+              <g class="chaos-drift-b">
+                <path class="chaos-strand chaos-right chaos-animated" stroke-width="3" opacity="0.72" d="M 652 74 C 710 62, 730 152, 792 124 C 845 100, 814 24, 876 68 C 902 88, 912 98, 930 90" />
+                <path class="chaos-strand chaos-right chaos-animated" stroke-width="2.5" opacity="0.6" d="M 652 100 C 712 136, 742 34, 800 58 C 848 80, 822 160, 882 130 C 904 118, 912 106, 930 102" />
+                <path class="chaos-strand chaos-right" stroke-width="2.5" opacity="0.52" d="M 652 118 C 718 104, 738 68, 790 92 C 840 116, 858 50, 930 76" />
+                <path class="chaos-strand chaos-right" stroke-width="2" opacity="0.45" d="M 652 84 C 696 34, 756 166, 826 104 C 862 76, 892 126, 930 114" />
+              </g>
+            </svg>
+
+            <!-- 3 Pain Point Pillars -->
+            <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 lg:gap-12 w-full items-start">
+            <!-- Pillar 1: Repetitive Tasks -->
+            <button type="button" class="interactive-card pain-pillar flex flex-col items-center px-5 py-6 sm:py-8" data-pain-index="0" data-open-detail="pain-repetitive">
+              <div class="w-28 h-28 sm:w-36 sm:h-36 flex items-center justify-center mb-5 bg-white rounded-full">
+                <!-- Speech Bubble with ? Icon (Matches PDF Page 2) -->
+                <svg class="w-24 h-24 sm:w-32 sm:h-32 text-slate-900" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <path d="M60 18C32.4 18 12 36.2 12 58.5C12 69.8 17.5 80 26.5 87.2L19.5 103.5L38.8 95.8C45.3 98 52.5 99 60 99C87.6 99 108 80.8 108 58.5C108 36.2 87.6 18 60 18Z" stroke="#1E293B" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/>
+                  <path d="M47 47.5C47 40.3 52.8 35.5 60.2 35.5C67.4 35.5 72.8 39.8 72.8 46.2C72.8 51.6 69.2 54.6 64.2 57.5C61.2 59.3 59.8 61.5 59.8 65.2V67.5" stroke="#1E293B" stroke-width="7.5" stroke-linecap="round"/>
+                  <circle cx="59.8" cy="80.5" r="4.8" fill="#1E293B"/>
+                </svg>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Repetitive Tasks</h3>
+              <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed max-w-[260px]">
+                คำถามซ้ำซ้อน นอกเวลาราชการตอบไม่ได้
+              </p>
+              <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-purple-600">
+                ดูผลกระทบจริง
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </button>
+
+            <!-- Pillar 2: Manual Operations -->
+            <button type="button" class="interactive-card pain-pillar flex flex-col items-center px-5 py-6 sm:py-8" data-pain-index="1" data-open-detail="pain-manual">
+              <div class="w-28 h-28 sm:w-36 sm:h-36 flex items-center justify-center mb-5 bg-white rounded-full">
+                <!-- Walking Person Holding Keys Icon (Matches PDF Page 2) -->
+                <svg class="w-24 h-24 sm:w-32 sm:h-32 text-slate-900" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <!-- Head -->
+                  <circle cx="52" cy="23" r="10.5" fill="#1E293B"/>
+                  <!-- Body & Walking Stride -->
+                  <path d="M50 38L44 65L29 98" stroke="#1E293B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M47 64L62 76L66 98" stroke="#1E293B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Arms -->
+                  <path d="M48 44L32 56L28 70" stroke="#1E293B" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M51 44L68 57L80 62" stroke="#1E293B" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Key Ring & Keys -->
+                  <circle cx="84" cy="69" r="7.5" stroke="#1E293B" stroke-width="4.5" fill="#FFFFFF"/>
+                  <path d="M87 76L95 94M92 86L98 83M94 91L100 88" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/>
+                  <path d="M80 76L77 91" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Manual Operations</h3>
+              <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed max-w-[270px]">
+                เจ้าหน้าที่ต้องเดินเปิด-ปิดอุปกรณ์ตามห้องต่างๆ ด้วยตนเอง
+              </p>
+              <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-blue-600">
+                ดูผลกระทบจริง
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </button>
+
+            <!-- Pillar 3: Wasted Resources -->
+            <button type="button" class="interactive-card pain-pillar flex flex-col items-center px-5 py-6 sm:py-8" data-pain-index="2" data-open-detail="pain-wasted">
+              <div class="w-28 h-28 sm:w-36 sm:h-36 flex items-center justify-center mb-5 bg-white rounded-full">
+                <!-- Power Plug + Clock/Lock Icon (Matches PDF Page 2) -->
+                <svg class="w-24 h-24 sm:w-32 sm:h-32 text-slate-900" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <!-- Plug Prongs -->
+                  <path d="M26 20V35M44 20V35" stroke="#1E293B" stroke-width="6.5" stroke-linecap="round"/>
+                  <!-- Plug Body -->
+                  <path d="M18 36H52V48C52 57.4 44.4 65 35 65C25.6 65 18 57.4 18 48V36Z" stroke="#1E293B" stroke-width="6.5" stroke-linejoin="round" fill="#FFFFFF"/>
+                  <!-- Cord curving to Clock -->
+                  <path d="M35 65V83C35 92 42 98 51 98H56" stroke="#1E293B" stroke-width="6.5" stroke-linecap="round"/>
+                  <!-- Padlock Shackle above Clock -->
+                  <path d="M68 52V42C68 33.7 74.7 27 83 27C91.3 27 98 33.7 98 42V52" stroke="#1E293B" stroke-width="6.5" stroke-linecap="round"/>
+                  <!-- Clock Body -->
+                  <circle cx="83" cy="79" r="23" stroke="#1E293B" stroke-width="6.5" fill="#FFFFFF"/>
+                  <!-- Clock Hands -->
+                  <path d="M83 67V79L92 85" stroke="#1E293B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Wasted Resources</h3>
+              <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed max-w-[270px]">
+                เปลืองพลังงานไฟฟ้า ล่าช้าในการเดินทางไปแก้ปัญหาหน้างาน
+              </p>
+              <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-emerald-600">
+                ดูผลกระทบจริง
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 3: สถาปัตยกรรมนวัตกรรม (4-STEP WORKFLOW) (Faithful to PDF Page 3)
+    ================================================================== -->
+    <section id="slide-3" class="slide" data-slide="3" data-title="สถาปัตยกรรมนวัตกรรม (4-Step Workflow)" aria-roledescription="slide" aria-label="สไลด์ 3 จาก 6: สถาปัตยกรรมนวัตกรรม (4-Step Workflow)" inert>
+      <div class="slide-inner justify-between">
+        <!-- Header Row + Step Tour Button -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-2 sm:mb-4">
+          <h2 class="slide-title text-gradient">สถาปัตยกรรมนวัตกรรม (4-Step Workflow)</h2>
+          <div class="flex items-center gap-2">
+            <button type="button" id="workflow-tour-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-white shadow-sm cursor-pointer transition-opacity hover:opacity-95" style="background: var(--grad-brand); min-block-size: 38px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span id="workflow-tour-label">Step Tour (01 → 04)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Visual-First 4-Step Sinusoidal Wave + Interactive Nodes -->
+        <div class="relative flex-1 flex flex-col justify-center my-auto py-1">
+          <!-- Sinusoidal Gradient SVG Wave Path (Confined cleanly inside the icon row band: zero overlap with 01-04 badges or headings) -->
+          <div class="relative w-full">
+            <svg class="hidden lg:block absolute inset-x-0 top-[62px] w-full h-[142px] pointer-events-none z-0" viewBox="0 0 1280 150" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="wfWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#7C3AED" />
+                  <stop offset="35%" stop-color="#4F46E5" />
+                  <stop offset="68%" stop-color="#06B6D4" />
+                  <stop offset="100%" stop-color="#10B981" />
+                </linearGradient>
+                <filter id="wfSoftGlow" x="-6%" y="-25%" width="112%" height="150%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Symmetric Sinusoidal Wave Path strictly within y=14..136 -->
+              <path id="wf-base-path"
+                    d="M 8 75 C 62 75, 92 16, 152 16 C 218 16, 258 75, 315 75 C 372 75, 412 134, 478 134 C 544 134, 584 75, 640 75 C 696 75, 736 16, 802 16 C 868 16, 908 75, 965 75 C 1022 75, 1062 134, 1128 134 C 1188 134, 1222 75, 1272 75"
+                    fill="none" stroke="url(#wfWaveGrad)" stroke-width="5" stroke-linecap="round" filter="url(#wfSoftGlow)" opacity="0.88" />
+
+              <!-- Animated Data Pulses traveling along wave -->
+              <path class="wave-energy"
+                    d="M 8 75 C 62 75, 92 16, 152 16 C 218 16, 258 75, 315 75 C 372 75, 412 134, 478 134 C 544 134, 584 75, 640 75 C 696 75, 736 16, 802 16 C 868 16, 908 75, 965 75 C 1022 75, 1062 134, 1128 134 C 1188 134, 1222 75, 1272 75"
+                    fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.92" />
+              <path class="wave-energy-delay"
+                    d="M 8 75 C 62 75, 92 16, 152 16 C 218 16, 258 75, 315 75 C 372 75, 412 134, 478 134 C 544 134, 584 75, 640 75 C 696 75, 736 16, 802 16 C 868 16, 908 75, 965 75 C 1022 75, 1062 134, 1128 134 C 1188 134, 1222 75, 1272 75"
+                    fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.72" />
+
+              <!-- Clean Junction Rings & Offset Directional Arrows between Steps (never colliding with flat wave segments) -->
+              <!-- Junction 1->2 -->
+              <circle cx="315" cy="75" r="7.5" fill="#FFFFFF" stroke="#6D28D9" stroke-width="3.8" />
+              <path d="M 329 75 H 352 M 345 69 L 352 75 L 345 81" stroke="#6D28D9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+              <!-- Junction 2->3 -->
+              <circle cx="640" cy="75" r="7.5" fill="#FFFFFF" stroke="#0891B2" stroke-width="3.8" />
+              <path d="M 654 75 H 677 M 670 69 L 677 75 L 670 81" stroke="#0891B2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+              <!-- Junction 3->4 -->
+              <circle cx="965" cy="75" r="7.5" fill="#FFFFFF" stroke="#10B981" stroke-width="3.8" />
+              <path d="M 979 75 H 1002 M 995 69 L 1002 75 L 995 81" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            </svg>
+
+            <!-- 4 Interactive Workflow Nodes -->
+            <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5 items-stretch">
+              <!-- Node 01: Web Booking -->
+              <button type="button" class="interactive-card workflow-node flex flex-col items-center px-4 py-4" data-wf-step="1" data-open-detail="wf-1">
+                <span class="inline-flex items-center justify-center w-11 h-9 rounded-xl bg-purple-100/90 text-purple-700 font-extrabold text-sm tracking-tight mb-4 shadow-xs">01</span>
+                <!-- Mini Dashboard UI Vector Illustration (Matches PDF Page 3) -->
+                <div class="w-full max-w-[205px] h-[126px] flex items-center justify-center mb-4">
+                  <svg class="w-full h-full drop-shadow-md" viewBox="0 0 210 132" fill="none" aria-hidden="true">
+                    <rect x="4" y="4" width="202" height="124" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+                    <!-- Top window bar -->
+                    <rect x="4" y="4" width="202" height="20" rx="12" fill="#F8FAFC"/>
+                    <circle cx="16" cy="14" r="3" fill="#FCA5A5"/>
+                    <circle cx="26" cy="14" r="3" fill="#FCD34D"/>
+                    <circle cx="36" cy="14" r="3" fill="#6EE7B7"/>
+                    <rect x="150" y="10" width="44" height="8" rx="4" fill="#E2E8F0"/>
+                    <!-- Left Navy Sidebar -->
+                    <rect x="10" y="28" width="28" height="94" rx="6" fill="#312E81"/>
+                    <rect x="16" y="36" width="16" height="4" rx="2" fill="#A5B4FC"/>
+                    <rect x="16" y="46" width="16" height="4" rx="2" fill="#6366F1"/>
+                    <rect x="16" y="56" width="16" height="4" rx="2" fill="#6366F1"/>
+                    <rect x="16" y="66" width="16" height="4" rx="2" fill="#34D399"/>
+                    <!-- Main Content Area: Room Booking Cards -->
+                    <rect x="45" y="30" width="52" height="7" rx="3.5" fill="#1E293B"/>
+                    <rect x="152" y="29" width="46" height="10" rx="5" fill="#7C3AED"/>
+                    <!-- Card 1 -->
+                    <rect x="45" y="43" width="50" height="36" rx="6" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1"/>
+                    <rect x="50" y="49" width="24" height="4" rx="2" fill="#7C3AED"/>
+                    <rect x="50" y="57" width="18" height="16" rx="3" fill="#C4B5FD"/>
+                    <rect x="72" y="57" width="18" height="16" rx="3" fill="#6EE7B7"/>
+                    <!-- Card 2 -->
+                    <rect x="100" y="43" width="50" height="36" rx="6" fill="#ECFEFF" stroke="#A5F3FC" stroke-width="1"/>
+                    <rect x="105" y="49" width="24" height="4" rx="2" fill="#0891B2"/>
+                    <rect x="105" y="57" width="18" height="16" rx="3" fill="#67E8F9"/>
+                    <rect x="127" y="57" width="18" height="16" rx="3" fill="#A7F3D0"/>
+                    <!-- Card 3 & 4 -->
+                    <rect x="45" y="84" width="50" height="34" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+                    <rect x="50" y="90" width="26" height="4" rx="2" fill="#475569"/>
+                    <rect x="50" y="98" width="38" height="14" rx="3" fill="#DDD6FE"/>
+                    <rect x="100" y="84" width="50" height="34" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+                    <rect x="105" y="90" width="26" height="4" rx="2" fill="#059669"/>
+                    <rect x="105" y="98" width="38" height="14" rx="3" fill="#6EE7B7"/>
+                    <!-- Mini Calendar Widget -->
+                    <rect x="155" y="43" width="43" height="75" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+                    <rect x="160" y="49" width="24" height="4" rx="2" fill="#7C3AED"/>
+                    <circle cx="163" cy="61" r="2.2" fill="#CBD5E1"/><circle cx="172" cy="61" r="2.2" fill="#CBD5E1"/><circle cx="181" cy="61" r="2.2" fill="#7C3AED"/><circle cx="190" cy="61" r="2.2" fill="#CBD5E1"/>
+                    <circle cx="163" cy="70" r="2.2" fill="#CBD5E1"/><circle cx="172" cy="70" r="2.2" fill="#10B981"/><circle cx="181" cy="70" r="2.2" fill="#CBD5E1"/><circle cx="190" cy="70" r="2.2" fill="#CBD5E1"/>
+                    <circle cx="163" cy="79" r="2.2" fill="#CBD5E1"/><circle cx="172" cy="79" r="2.2" fill="#CBD5E1"/><circle cx="181" cy="79" r="2.2" fill="#CBD5E1"/><circle cx="190" cy="79" r="2.2" fill="#10B981"/>
+                    <rect x="161" y="92" width="31" height="16" rx="4" fill="#F1F5F9"/>
+                  </svg>
+                </div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Web Booking</h3>
+                <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-[210px]">
+                  จองห้องเรียนผ่านระบบรวมศูนย์
+                </p>
+                <span class="mt-auto pt-3 text-[11px] font-bold text-purple-600">classroom.dent.cmu.ac.th &rarr;</span>
+              </button>
+
+              <!-- Node 02: IoT Home Assistant -->
+              <button type="button" class="interactive-card workflow-node flex flex-col items-center px-4 py-4" data-wf-step="2" data-open-detail="wf-2">
+                <span class="inline-flex items-center justify-center w-11 h-9 rounded-xl bg-indigo-100/90 text-indigo-700 font-extrabold text-sm tracking-tight mb-4 shadow-xs">02</span>
+                <!-- Gradient Smart Home + Wi-Fi Icon (Matches PDF Page 3) -->
+                <div class="w-full max-w-[160px] h-[126px] flex items-center justify-center mb-4 bg-white/85 rounded-2xl">
+                  <svg class="w-28 h-28" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="iotGrad" x1="15" y1="20" x2="105" y2="105" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#7C3AED"/>
+                        <stop offset="55%" stop-color="#3B82F6"/>
+                        <stop offset="100%" stop-color="#10B981"/>
+                      </linearGradient>
+                      <linearGradient id="iotFill" x1="20" y1="35" x2="95" y2="105" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.14"/>
+                        <stop offset="100%" stop-color="#10B981" stop-opacity="0.18"/>
+                      </linearGradient>
+                    </defs>
+                    <!-- Wi-Fi Arcs top-right -->
+                    <path d="M84 22C94.5 23.5 103 31.5 104.5 42" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M84 32C90 33 94.5 37.5 95.5 43.5" stroke="#06B6D4" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="85" cy="43" r="3" fill="#06B6D4"/>
+                    <!-- House Body -->
+                    <path d="M18 60L56 28L94 60" stroke="url(#iotGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M27 54V97C27 100.3 29.7 103 33 103H79C82.3 103 85 100.3 85 97V54L56 30L27 54Z" fill="url(#iotFill)" stroke="url(#iotGrad)" stroke-width="4.5" stroke-linejoin="round"/>
+                    <!-- Door -->
+                    <rect x="46" y="73" width="20" height="30" rx="4" fill="#FFFFFF" stroke="url(#iotGrad)" stroke-width="4"/>
+                  </svg>
+                </div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">IoT Home Assistant</h3>
+                <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-[230px]">
+                  เปิด-ปิดอุปกรณ์อัตโนมัติ 100% ตามเวลาที่จอง (รองรับแอป Tuya)
+                </p>
+                <span class="mt-auto pt-3 text-[11px] font-bold text-indigo-600">อัตโนมัติ ±15 นาที &rarr;</span>
+              </button>
+
+              <!-- Node 03: Control Center -->
+              <button type="button" class="interactive-card workflow-node flex flex-col items-center px-4 py-4" data-wf-step="3" data-open-detail="wf-3">
+                <span class="inline-flex items-center justify-center w-11 h-9 rounded-xl bg-cyan-100/90 text-cyan-700 font-extrabold text-sm tracking-tight mb-4 shadow-xs">03</span>
+                <!-- Gradient Radar / Target Telemetry Icon (Matches PDF Page 3) -->
+                <div class="w-full max-w-[160px] h-[126px] flex items-center justify-center mb-4 bg-white/85 rounded-2xl">
+                  <svg class="w-28 h-28" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="radarGrad" x1="16" y1="16" x2="104" y2="104" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#6366F1"/>
+                        <stop offset="50%" stop-color="#06B6D4"/>
+                        <stop offset="100%" stop-color="#10B981"/>
+                      </linearGradient>
+                    </defs>
+                    <!-- Corner Brackets -->
+                    <path d="M26 16H16V26M94 16H104V26M26 104H16V94M94 104H104V94" stroke="url(#radarGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Concentric Radar Circles -->
+                    <circle cx="60" cy="60" r="40" stroke="url(#radarGrad)" stroke-width="3" fill="#06B6D4" fill-opacity="0.06"/>
+                    <circle cx="60" cy="60" r="27" stroke="url(#radarGrad)" stroke-width="2.5" opacity="0.78"/>
+                    <circle cx="60" cy="60" r="14" stroke="url(#radarGrad)" stroke-width="2.5" opacity="0.9"/>
+                    <!-- Crosshair -->
+                    <path d="M60 12V108M12 60H108" stroke="url(#radarGrad)" stroke-width="1.8" opacity="0.5"/>
+                    <!-- Sweep Cone & Needle -->
+                    <path d="M60 60L89 31A40 40 0 0 1 100 60Z" fill="#10B981" fill-opacity="0.22"/>
+                    <path d="M60 60L88 32" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="60" cy="60" r="5" fill="url(#radarGrad)"/>
+                    <circle cx="77" cy="48" r="3.5" fill="#10B981"/>
+                  </svg>
+                </div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Control Center</h3>
+                <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-[220px]">
+                  ติดตามสถานะและสั่งการแก้ปัญหาจากระยะไกล (Remote Control)
+                </p>
+                <span class="mt-auto pt-3 text-[11px] font-bold text-cyan-600">Remote &amp; CO₂ Monitor &rarr;</span>
+              </button>
+
+              <!-- Node 04: LINE OA Multi-Agent + RAG -->
+              <button type="button" class="interactive-card workflow-node flex flex-col items-center px-4 py-4" data-wf-step="4" data-open-detail="wf-4">
+                <span class="inline-flex items-center justify-center w-11 h-9 rounded-xl bg-emerald-100/90 text-emerald-700 font-extrabold text-sm tracking-tight mb-4 shadow-xs">04</span>
+                <!-- Gradient Smart Door + Chat Bubbles + Sparkles Icon (Matches PDF Page 3) -->
+                <div class="w-full max-w-[160px] h-[126px] flex items-center justify-center mb-4 bg-white/85 rounded-2xl">
+                  <svg class="w-28 h-28" viewBox="0 0 124 120" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="lineAiGrad" x1="20" y1="15" x2="108" y2="105" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#7C3AED"/>
+                        <stop offset="55%" stop-color="#3B82F6"/>
+                        <stop offset="100%" stop-color="#10B981"/>
+                      </linearGradient>
+                    </defs>
+                    <!-- Door Base Line -->
+                    <path d="M18 102H94" stroke="url(#lineAiGrad)" stroke-width="4.5" stroke-linecap="round"/>
+                    <!-- Smart Door -->
+                    <rect x="28" y="22" width="52" height="80" rx="5" fill="#7C3AED" fill-opacity="0.10" stroke="url(#lineAiGrad)" stroke-width="4.5"/>
+                    <rect x="35" y="30" width="38" height="72" rx="2" stroke="url(#lineAiGrad)" stroke-width="2" opacity="0.45"/>
+                    <circle cx="66" cy="64" r="3.5" fill="#7C3AED"/>
+                    <!-- Chat Bubbles -->
+                    <rect x="66" y="40" width="36" height="24" rx="7" fill="#FFFFFF" stroke="url(#lineAiGrad)" stroke-width="3.5"/>
+                    <path d="M74 49H94M74 56H88" stroke="#6366F1" stroke-width="2.8" stroke-linecap="round"/>
+                    <rect x="82" y="57" width="26" height="17" rx="5.5" fill="#10B981" fill-opacity="0.18" stroke="#10B981" stroke-width="3"/>
+                    <!-- Sparkles -->
+                    <path d="M98 18L100.5 24.5L107 27L100.5 29.5L98 36L95.5 29.5L89 27L95.5 24.5L98 18Z" fill="#10B981"/>
+                    <path d="M16 74L17.8 78.2L22 80L17.8 81.8L16 86L14.2 81.8L10 80L14.2 78.2L16 74Z" fill="#7C3AED"/>
+                  </svg>
+                </div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">LINE OA<br />Multi-Agent + RAG</h3>
+                <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-[235px]">
+                  AI Chatbot คัดกรองและตอบคำถาม 24 ชม. ด้วยฐานความรู้จริงและส่งต่อเจ้าหน้าที่อย่างไร้รอยต่อ
+                </p>
+                <span class="mt-auto pt-3 text-[11px] font-bold text-emerald-600">n8n + Supabase RAG &rarr;</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Step Tour Inline Spotlight Bar -->
+          <div id="workflow-tour-bar" class="mt-4 sm:mt-5 mx-auto w-full max-w-4xl rounded-2xl border border-slate-200/80 bg-slate-50/80 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
+            <div class="flex items-center gap-2.5">
+              <span id="wf-spotlight-badge" class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-extrabold text-white" style="background: var(--grad-brand);">FLOW</span>
+              <span id="wf-spotlight-text" class="font-medium text-slate-700">คลิกที่แต่ละขั้นตอน (01–04) เพื่อดูรายละเอียดเชิงเทคนิค หรือกด Step Tour เพื่อเดินตามเส้นทางข้อมูลทีละขั้น</span>
+            </div>
+            <button type="button" id="wf-spotlight-open" class="hidden text-xs font-bold text-purple-700 hover:underline cursor-pointer px-2 py-1">
+              เปิดรายละเอียด &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 4: ผลลัพธ์เชิงประจักษ์ (TRANSFORMATION IMPACT) (Faithful to PDF Page 4)
+    ================================================================== -->
+    <section id="slide-4" class="slide" data-slide="4" data-title="ผลลัพธ์เชิงประจักษ์ (Transformation Impact)" aria-roledescription="slide" aria-label="สไลด์ 4 จาก 6: ผลลัพธ์เชิงประจักษ์ (Transformation Impact)" inert>
+      <div class="slide-inner justify-between">
+        <!-- Header Row + Interactive Focus Toggle & Evidence Button (1 crisp single row on desktop) -->
+        <div class="flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 mb-3 sm:mb-4">
+          <h2 class="slide-title text-gradient whitespace-normal lg:whitespace-nowrap" style="font-size: clamp(1.45rem, 2.55vw, 2.35rem);">ผลลัพธ์เชิงประจักษ์ (Transformation Impact)</h2>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <!-- Before / Compare / After Focus Switcher -->
+            <div class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 p-1 text-xs font-bold" role="group" aria-label="มุมมองเปรียบเทียบ Before และ After">
+              <button type="button" class="impact-focus-btn px-3 py-1 rounded-full text-slate-600 cursor-pointer" data-focus-mode="before" aria-pressed="false">Before</button>
+              <button type="button" class="impact-focus-btn px-3 py-1 rounded-full bg-white text-slate-900 shadow-xs cursor-pointer" data-focus-mode="all" aria-pressed="true">เปรียบเทียบ</button>
+              <button type="button" class="impact-focus-btn px-3 py-1 rounded-full text-emerald-700 cursor-pointer" data-focus-mode="after" aria-pressed="false">After</button>
+            </div>
+            <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-purple-200 bg-purple-50/70 text-purple-700 text-xs font-bold hover:bg-purple-100/70 cursor-pointer" style="min-block-size: 34px;" data-open-detail="impact-evidence">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              หลักฐานตัวเลขจริง (Evidence)
+            </button>
+          </div>
+        </div>
+
+        <!-- Minimalist Before vs After Table (Faithful to PDF Page 4 — Crisp Hairlines, Vertical Divider, Center Pills, ZERO Heavy Grid Boxes) -->
+        <div id="impact-table" class="impact-table relative flex-1 flex flex-col justify-center w-full" data-focus="all">
+          <!-- Vertical Center Hairline (Desktop) -->
+          <div class="hidden md:block absolute top-1 bottom-1 left-1/2 -translate-x-1/2 w-px bg-slate-200 pointer-events-none" aria-hidden="true"></div>
+
+          <!-- Header Row -->
+          <div class="grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center pb-3 border-b border-slate-300/80">
+            <div class="col-before text-center font-bold text-slate-400 text-lg sm:text-xl md:text-2xl">Before (อดีต)</div>
+            <div class="hidden md:block w-[220px]" aria-hidden="true"></div>
+            <div class="col-after text-center font-extrabold text-emerald-500 text-lg sm:text-xl md:text-2xl">After (ปัจจุบัน)</div>
+          </div>
+
+          <!-- Row 1: Automation -->
+          <div class="grid grid-cols-1 md:grid-cols-[1fr_220px_1fr] items-center gap-2 md:gap-4 py-3.5 sm:py-4 border-b border-slate-200/80">
+            <div class="col-before text-center text-slate-400 text-base sm:text-xl font-medium order-2 md:order-1">
+              0% (เดินเปิด-ปิดเอง)
+            </div>
+            <div class="flex justify-center order-1 md:order-2 relative z-10">
+              <span class="px-4 py-1.5 rounded-full bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold whitespace-nowrap">การควบคุม (Automation)</span>
+            </div>
+            <div class="col-after text-center order-3">
+              <div class="text-gradient font-extrabold leading-tight" style="font-size: clamp(1.55rem, 2.7vw, 2.35rem);">
+                <span class="count-up" data-target="100" data-suffix="%">100%</span>
+              </div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-800">(IoT อัตโนมัติตามตาราง)</div>
+              <div class="impact-bar-track" aria-hidden="true"><div class="impact-bar-fill"></div></div>
+            </div>
+          </div>
+
+          <!-- Row 2: Service Time -->
+          <div class="grid grid-cols-1 md:grid-cols-[1fr_220px_1fr] items-center gap-2 md:gap-4 py-3.5 sm:py-4 border-b border-slate-200/80">
+            <div class="col-before text-center text-slate-400 text-base sm:text-xl font-medium order-2 md:order-1">
+              เฉพาะเวลาราชการ
+            </div>
+            <div class="flex justify-center order-1 md:order-2 relative z-10">
+              <span class="px-4 py-1.5 rounded-full bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold whitespace-nowrap">เวลาให้บริการ (Service Time)</span>
+            </div>
+            <div class="col-after text-center order-3">
+              <div class="text-gradient font-extrabold leading-tight" style="font-size: clamp(1.55rem, 2.7vw, 2.35rem);">
+                <span class="count-up" data-target="24" data-suffix=" ชั่วโมง">24 ชั่วโมง</span>
+              </div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-800">(AI Multi-Agent)</div>
+              <div class="impact-bar-track" aria-hidden="true"><div class="impact-bar-fill"></div></div>
+            </div>
+          </div>
+
+          <!-- Row 3: Support -->
+          <div class="grid grid-cols-1 md:grid-cols-[1fr_220px_1fr] items-center gap-2 md:gap-4 py-3.5 sm:py-4 border-b border-slate-200/80">
+            <div class="col-before text-center text-slate-400 text-base sm:text-xl font-medium order-2 md:order-1">
+              วิ่งไปหน้างาน
+            </div>
+            <div class="flex justify-center order-1 md:order-2 relative z-10">
+              <span class="px-4 py-1.5 rounded-full bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold whitespace-nowrap">การแก้ปัญหา (Support)</span>
+            </div>
+            <div class="col-after text-center order-3">
+              <div class="text-gradient font-extrabold leading-tight" style="font-size: clamp(1.45rem, 2.5vw, 2.2rem);">Remote Control</div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-800">(ศูนย์กลางระยะไกล)</div>
+            </div>
+          </div>
+
+          <!-- Row 4: Energy -->
+          <div class="grid grid-cols-1 md:grid-cols-[1fr_220px_1fr] items-center gap-2 md:gap-4 py-3.5 sm:py-4">
+            <div class="col-before text-center text-slate-400 text-base sm:text-xl font-medium order-2 md:order-1">
+              สูญเสียพลังงาน
+            </div>
+            <div class="flex justify-center order-1 md:order-2 relative z-10">
+              <span class="px-4 py-1.5 rounded-full bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold whitespace-nowrap">ทรัพยากร (Energy)</span>
+            </div>
+            <div class="col-after text-center order-3">
+              <div class="text-gradient font-extrabold leading-tight" style="font-size: clamp(1.45rem, 2.5vw, 2.2rem);">ประหยัดไฟฟ้า</div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-800">(ระบบตัดไฟอัตโนมัติเมื่อยกเลิกการจอง/เลิกคลาส)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Verified Real KPI Strip -->
+        <div class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+          <button type="button" class="interactive-card !rounded-2xl px-3.5 py-2.5 bg-slate-50/70 !border-slate-200/70 flex items-center justify-between text-left" data-open-detail="impact-evidence">
+            <div>
+              <div class="text-[11px] font-semibold text-slate-500">การจองสะสมในระบบ</div>
+              <div class="text-base sm:text-lg font-extrabold text-gradient">
+                <span class="count-up" data-target="51222" data-format="comma">51,222</span> ครั้ง
+              </div>
+            </div>
+            <span class="text-purple-500 text-xs font-bold" aria-hidden="true">&nearr;</span>
+          </button>
+          <button type="button" class="interactive-card !rounded-2xl px-3.5 py-2.5 bg-slate-50/70 !border-slate-200/70 flex items-center justify-between text-left" data-open-detail="impact-evidence">
+            <div>
+              <div class="text-[11px] font-semibold text-slate-500">พื้นที่ครอบคลุม IoT</div>
+              <div class="text-base sm:text-lg font-extrabold text-gradient">
+                <span class="count-up" data-target="12">12</span> ห้อง
+              </div>
+            </div>
+            <span class="text-blue-500 text-xs font-bold" aria-hidden="true">&nearr;</span>
+          </button>
+          <button type="button" class="interactive-card !rounded-2xl px-3.5 py-2.5 bg-slate-50/70 !border-slate-200/70 flex items-center justify-between text-left" data-open-detail="impact-evidence">
+            <div>
+              <div class="text-[11px] font-semibold text-slate-500">วัดไฟฟ้าจริง (บรรยาย 2)</div>
+              <div class="text-base sm:text-lg font-extrabold text-gradient">
+                <span class="count-up" data-target="5210.56" data-decimals="2" data-format="comma">5,210.56</span> kWh
+              </div>
+            </div>
+            <span class="text-cyan-600 text-xs font-bold" aria-hidden="true">&nearr;</span>
+          </button>
+          <button type="button" class="interactive-card !rounded-2xl px-3.5 py-2.5 bg-slate-50/70 !border-slate-200/70 flex items-center justify-between text-left" data-open-detail="impact-evidence">
+            <div>
+              <div class="text-[11px] font-semibold text-slate-500">ควบคุมคุณภาพอากาศ</div>
+              <div class="text-base sm:text-lg font-extrabold text-gradient">CO₂ &le; 1,000 ppm</div>
+            </div>
+            <span class="text-emerald-600 text-xs font-bold" aria-hidden="true">&nearr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 5: การจัดการความรู้และการขยายผล (KM & NEXT STEPS) (Faithful to PDF Page 5)
+    ================================================================== -->
+    <section id="slide-5" class="slide" data-slide="5" data-title="การจัดการความรู้และการขยายผล (KM & Next Steps)" aria-roledescription="slide" aria-label="สไลด์ 5 จาก 6: การจัดการความรู้และการขยายผล (KM & Next Steps)" inert>
+      <div class="slide-inner justify-between relative">
+        <!-- Header Row -->
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-2">
+          <h2 class="slide-title text-gradient">
+            การจัดการความรู้และการขยายผล<br />
+            (KM &amp; Next Steps)
+          </h2>
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 bg-slate-50 border border-slate-200/80 px-3 py-1 rounded-full mt-1">
+            คลิกแต่ละหมุดเพื่อดูแผนขยายผลจริง
+          </span>
+        </div>
+
+        <!-- Visual-First Upward Sweeping Gradient Arrow Curve + 3 Milestone Nodes -->
+        <!-- Desktop: Fixed 1200x440 aspect-ratio coordinate canvas so SVG circles stay 100% round, icons align dead-center above dots, and text sits strictly BELOW the rising curve (matching PDF Page 5, zero intersection) -->
+        <div class="relative flex-1 flex items-center justify-center my-auto w-full">
+          <!-- Desktop Coordinate-Locked Visual Stage -->
+          <div class="km-canvas hidden md:block relative w-full max-w-[1200px] aspect-[1200/440] mx-auto">
+            <svg class="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <defs>
+                <linearGradient id="kmCurveGrad" x1="3%" y1="72%" x2="96%" y2="10%">
+                  <stop offset="0%" stop-color="#7C3AED"/>
+                  <stop offset="45%" stop-color="#3B82F6"/>
+                  <stop offset="72%" stop-color="#06B6D4"/>
+                  <stop offset="100%" stop-color="#10B981"/>
+                </linearGradient>
+                <filter id="kmCurveGlow" x="-8%" y="-15%" width="116%" height="130%">
+                  <feGaussianBlur stdDeviation="4.5" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Sweeping Upward Quadratic Bezier Curve: M 36 292 Q 630 266 1132 48 -->
+              <path d="M 36 292 Q 630 266 1132 48"
+                    fill="none" stroke="url(#kmCurveGrad)" stroke-width="8" stroke-linecap="round" filter="url(#kmCurveGlow)" opacity="0.94"/>
+              <!-- Animated Energy Pulse -->
+              <path class="km-flow" d="M 36 292 Q 630 266 1132 48"
+                    fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" opacity="0.92"/>
+              <!-- Tangent-Aligned Crisp Emerald Arrowhead at (1132, 48), angle -23.5 deg -->
+              <g transform="translate(1132, 48) rotate(-23.5)">
+                <polygon points="34,0 -16,-22 -7,0 -16,22" fill="#10B981" filter="url(#kmCurveGlow)"/>
+              </g>
+
+              <!-- Perfect Circular Anchor Dots Seated Exactly On Q(t) at t=0.24, t=0.55, t=0.80 -->
+              <circle cx="315.8" cy="268.5" r="10" fill="#7C3AED" stroke="#FFFFFF" stroke-width="4"/>
+              <circle cx="661.6" cy="205.3" r="10" fill="#0891B2" stroke="#FFFFFF" stroke-width="4"/>
+              <circle cx="927.5" cy="127.5" r="10" fill="#10B981" stroke="#FFFFFF" stroke-width="4"/>
+            </svg>
+
+            <!-- Milestone 1 (Dot at 26.32%, 61.01%): Icon halo + stem directly ABOVE dot, Text card strictly BELOW curve -->
+            <button type="button" class="group cursor-pointer bg-transparent border-0 p-0 absolute z-10 -translate-x-1/2 -translate-y-full flex flex-col items-center" style="left: 26.32%; top: calc(61.01% - 10px);" data-open-detail="km-1" aria-label="เปิดรายละเอียด Knowledge Management">
+              <span class="relative inline-flex items-center justify-center transition-transform duration-200 group-hover:-translate-y-1">
+                <span class="km-halo absolute inset-0 rounded-full bg-purple-400/35 blur-md" aria-hidden="true"></span>
+                <span class="relative w-16 h-16 lg:w-[70px] lg:h-[70px] rounded-full bg-white border-[3px] border-purple-500 shadow-md flex items-center justify-center">
+                  <svg class="w-8 h-8 lg:w-9 lg:h-9" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <path d="M23 11C18.5 11 15 14 14.5 18C11.5 19 9.5 21.8 9.5 25C9.5 28.5 12 31.3 15.2 31.8C16 35 19 37 23 37V11Z" fill="#7C3AED" fill-opacity="0.16" stroke="#7C3AED" stroke-width="2.4" stroke-linejoin="round"/>
+                    <path d="M16 19.5C18 19.5 19.5 21 19.5 23M15 26.5C17 26.5 18.5 25.5 19.5 24" stroke="#7C3AED" stroke-width="2" stroke-linecap="round"/>
+                    <ellipse cx="33" cy="18" rx="6.5" ry="2.8" fill="#6366F1" fill-opacity="0.15" stroke="#4F46E5" stroke-width="2.2"/>
+                    <path d="M26.5 18V32C26.5 33.6 29.4 34.8 33 34.8C36.6 34.8 39.5 33.6 39.5 32V18" stroke="#4F46E5" stroke-width="2.2"/>
+                    <path d="M26.5 25C26.5 26.6 29.4 27.8 33 27.8C36.6 27.8 39.5 26.6 39.5 25" stroke="#4F46E5" stroke-width="2.2"/>
+                  </svg>
+                </span>
+              </span>
+              <span class="w-[2.5px] h-4 bg-purple-400/70 rounded-full" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="interactive-card !p-2.5 !rounded-2xl absolute z-10 text-left" style="left: 25.2%; top: calc(61.01% + 16px); width: 26.2%;" data-open-detail="km-1">
+              <h3 class="text-[15px] xl:text-lg font-extrabold text-slate-900 leading-snug">Knowledge Management</h3>
+              <p class="mt-1 text-xs lg:text-[13px] text-slate-600 leading-relaxed">
+                รวบรวม Data, คู่มือการใช้งาน และ Best Practice เข้าสู่ระบบ AI (RAG) นำไปสู่การทำงานเชิงรุกแบบ User-Centered Design
+              </p>
+              <span class="mt-1.5 inline-flex items-center gap-1 text-xs font-bold text-purple-600">ดูไทม์ไลน์ &amp; ฐานความรู้ &rarr;</span>
+            </button>
+
+            <!-- Milestone 2 (Dot at 55.13%, 46.66%): Icon halo + stem directly ABOVE dot, Text card strictly BELOW curve -->
+            <button type="button" class="group cursor-pointer bg-transparent border-0 p-0 absolute z-10 -translate-x-1/2 -translate-y-full flex flex-col items-center" style="left: 55.13%; top: calc(46.66% - 10px);" data-open-detail="km-2" aria-label="เปิดรายละเอียด Next Step (Scaling Model)">
+              <span class="relative inline-flex items-center justify-center transition-transform duration-200 group-hover:-translate-y-1">
+                <span class="km-halo absolute inset-0 rounded-full bg-cyan-400/35 blur-md" aria-hidden="true"></span>
+                <span class="relative w-16 h-16 lg:w-[70px] lg:h-[70px] rounded-full bg-white border-[3px] border-cyan-500 shadow-md flex items-center justify-center">
+                  <svg class="w-8 h-8 lg:w-9 lg:h-9" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <path d="M24 24L14 14M24 24L35 15M24 24L15 35M24 24L34 34" stroke="#0891B2" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="24" cy="24" r="5" fill="#06B6D4" fill-opacity="0.22" stroke="#0891B2" stroke-width="2.4"/>
+                    <circle cx="13" cy="13" r="3.8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2.4"/>
+                    <circle cx="36" cy="14" r="3.8" fill="#FFFFFF" stroke="#10B981" stroke-width="2.4"/>
+                    <circle cx="14" cy="36" r="3.8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.4"/>
+                    <circle cx="35" cy="35" r="3.8" fill="#FFFFFF" stroke="#10B981" stroke-width="2.4"/>
+                  </svg>
+                </span>
+              </span>
+              <span class="w-[2.5px] h-4 bg-cyan-400/70 rounded-full" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="interactive-card !p-2.5 !rounded-2xl absolute z-10 text-left" style="left: 52.8%; top: calc(46.66% + 16px); width: 22.4%;" data-open-detail="km-2">
+              <h3 class="text-[15px] xl:text-lg font-extrabold text-slate-900 leading-snug">Next Step (Scaling Model)</h3>
+              <p class="mt-1 text-xs lg:text-[13px] text-slate-600 leading-relaxed">
+                สรุปองค์ความรู้เป็นต้นแบบ ถ่ายทอดและขยายผลสู่ภาควิชาและหน่วยงานอื่นภายในมหาวิทยาลัย
+              </p>
+              <span class="mt-1.5 inline-flex items-center gap-1 text-xs font-bold text-cyan-700">ดูหน่วยงานที่ขยายผลแล้ว &rarr;</span>
+            </button>
+
+            <!-- Milestone 3 (Dot at 77.29%, 28.98%): Icon halo + stem directly ABOVE dot, Text card strictly BELOW curve -->
+            <button type="button" class="group cursor-pointer bg-transparent border-0 p-0 absolute z-10 -translate-x-1/2 -translate-y-full flex flex-col items-center" style="left: 77.29%; top: calc(28.98% - 10px);" data-open-detail="km-3" aria-label="เปิดรายละเอียด เป้าหมาย CMU KM Expo 2026">
+              <span class="relative inline-flex items-center justify-center transition-transform duration-200 group-hover:-translate-y-1">
+                <span class="km-halo absolute inset-0 rounded-full bg-emerald-400/35 blur-md" aria-hidden="true"></span>
+                <span class="relative w-16 h-16 lg:w-[70px] lg:h-[70px] rounded-full bg-white border-[3px] border-emerald-500 shadow-md flex items-center justify-center">
+                  <svg class="w-8 h-8 lg:w-9 lg:h-9" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <path d="M15 37V12" stroke="#059669" stroke-width="2.8" stroke-linecap="round"/>
+                    <path d="M11 37H21" stroke="#059669" stroke-width="2.8" stroke-linecap="round"/>
+                    <path d="M15 13H36L32 20L36 27H15V13Z" fill="#10B981" fill-opacity="0.18" stroke="#10B981" stroke-width="2.4" stroke-linejoin="round"/>
+                    <path d="M24.5 16.5L25.6 18.8L28.1 19.1L26.3 20.8L26.7 23.3L24.5 22.1L22.3 23.3L22.7 20.8L20.9 19.1L23.4 18.8L24.5 16.5Z" fill="#059669"/>
+                  </svg>
+                </span>
+              </span>
+              <span class="w-[2.5px] h-4 bg-emerald-400/70 rounded-full" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="interactive-card !p-2.5 !rounded-2xl absolute z-10 text-left" style="left: 77.2%; top: calc(28.98% + 16px); width: 22%;" data-open-detail="km-3">
+              <h3 class="text-[15px] xl:text-lg font-extrabold text-slate-900 leading-snug">เป้าหมาย</h3>
+              <p class="mt-1 text-xs lg:text-[13px] text-slate-600 leading-relaxed">
+                สู่เวทีระดับมหาวิทยาลัย<br />(CMU KM Expo 2026)
+              </p>
+              <span class="mt-1.5 inline-flex items-center gap-1 text-xs font-bold text-emerald-600">ดูแผนต่อยอดนวัตกรรม &rarr;</span>
+            </button>
+          </div>
+
+          <!-- Mobile Stacked Fallback (<768px) -->
+          <div class="grid md:hidden grid-cols-1 gap-3.5 w-full my-2">
+            <button type="button" class="interactive-card text-left p-4 !border-purple-200/80 bg-white flex items-start gap-3.5" data-open-detail="km-1">
+              <span class="w-12 h-12 rounded-full bg-purple-50 border-2 border-purple-500 flex items-center justify-center shrink-0 font-extrabold text-purple-700">01</span>
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">Knowledge Management</h3>
+                <p class="mt-1 text-xs text-slate-600 leading-relaxed">รวบรวม Data, คู่มือการใช้งาน และ Best Practice เข้าสู่ระบบ AI (RAG) นำไปสู่การทำงานเชิงรุกแบบ User-Centered Design</p>
+              </div>
+            </button>
+            <button type="button" class="interactive-card text-left p-4 !border-cyan-200/80 bg-white flex items-start gap-3.5" data-open-detail="km-2">
+              <span class="w-12 h-12 rounded-full bg-cyan-50 border-2 border-cyan-500 flex items-center justify-center shrink-0 font-extrabold text-cyan-700">02</span>
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">Next Step (Scaling Model)</h3>
+                <p class="mt-1 text-xs text-slate-600 leading-relaxed">สรุปองค์ความรู้เป็นต้นแบบ ถ่ายทอดและขยายผลสู่ภาควิชาและหน่วยงานอื่นภายในมหาวิทยาลัย</p>
+              </div>
+            </button>
+            <button type="button" class="interactive-card text-left p-4 !border-emerald-200/80 bg-white flex items-start gap-3.5" data-open-detail="km-3">
+              <span class="w-12 h-12 rounded-full bg-emerald-50 border-2 border-emerald-500 flex items-center justify-center shrink-0 font-extrabold text-emerald-700">03</span>
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">เป้าหมาย</h3>
+                <p class="mt-1 text-xs text-slate-600 leading-relaxed">สู่เวทีระดับมหาวิทยาลัย (CMU KM Expo 2026)</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom-Left Clean Crisp Vector/HTML Institutional Lockup (Zero NotebookLM Typos!) -->
+        <footer class="mt-2 pt-2 flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex items-center gap-3 text-emerald-900 select-none">
+            <!-- Minimal CMU Emblem + Wordmark -->
+            <div class="flex items-center gap-2">
+              <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="28" height="28" rx="8" fill="#065F46" fill-opacity="0.08" stroke="#047857" stroke-width="1.8"/>
+                <path d="M9 21V14C9 11.2 11.2 9 14 9H18C20.8 9 23 11.2 23 14V21" stroke="#047857" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="16" cy="15.5" r="2.5" fill="#10B981"/>
+                <path d="M8 22.5H24" stroke="#047857" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <div class="leading-none">
+                <div class="font-extrabold text-base sm:text-lg tracking-tight text-emerald-900">CMU</div>
+                <div class="text-[8px] sm:text-[9px] font-bold tracking-widest text-emerald-800/80 uppercase">Chiang Mai University</div>
+              </div>
+            </div>
+            <span class="h-6 w-px bg-slate-300" aria-hidden="true"></span>
+            <div class="leading-tight">
+              <div class="text-[11px] sm:text-xs font-extrabold tracking-wide text-emerald-900">CMU KM DAY</div>
+              <div class="text-[9px] font-semibold text-slate-500">Knowledge Management</div>
+            </div>
+            <span class="h-6 w-px bg-slate-300" aria-hidden="true"></span>
+            <div class="leading-tight">
+              <div class="text-[11px] sm:text-xs font-extrabold tracking-wide text-gradient">EXPO 2026</div>
+              <div class="text-[9px] font-semibold text-slate-500">DENT CMU</div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 6: CLOSING & SCANNABLE QR CODE (Faithful to PDF Page 6)
+    ================================================================== -->
+    <section id="slide-6" class="slide" data-slide="6" data-title="ยกระดับการศึกษาด้วยการผสาน AI, IoT และ KM อย่างไร้รอยต่อ" aria-roledescription="slide" aria-label="สไลด์ 6 จาก 6: สรุปและ QR Code LINE OA อัจฉริยะ" inert>
+      <div class="slide-inner items-center justify-center text-center py-2">
+        <!-- Top Brand Lockup: Purple Door Icon + DENT CMU Classroom (Matches PDF Page 6) -->
+        <div class="s6-brand flex flex-col items-center mb-4 sm:mb-5">
+          <svg class="s6-door w-12 h-12 sm:w-14 sm:h-14 mb-1.5" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M12 54H52" stroke="#8B5CF6" stroke-width="4" stroke-linecap="round"/>
+            <rect x="19" y="10" width="26" height="44" rx="3" fill="#8B5CF6" fill-opacity="0.10" stroke="#8B5CF6" stroke-width="4"/>
+            <circle cx="38" cy="33" r="2.6" fill="#7C3AED"/>
+          </svg>
+          <div class="flex items-baseline gap-2.5">
+            <span class="relative inline-flex flex-col items-end leading-none">
+              <span class="font-black italic tracking-tight text-[#0F294A]" style="font-size: clamp(1.4rem, 2.4vw, 2.15rem);">DENT</span>
+              <span class="text-[10px] font-bold tracking-widest text-slate-500 -mt-0.5">CMU</span>
+            </span>
+            <span class="font-extrabold tracking-tight text-purple-700" style="font-size: clamp(1.2rem, 2vw, 1.75rem);">Classroom</span>
+          </div>
+        </div>
+
+        <!-- Centered Gradient Closing Headline -->
+        <h2 class="s6-headline text-gradient font-extrabold tracking-tight leading-[1.2] max-w-4xl px-2" style="font-size: clamp(1.7rem, 3.65vw, 3.35rem);">
+          ยกระดับการศึกษาด้วยการผสาน<br />
+          AI, IoT และ KM อย่างไร้รอยต่อ
+        </h2>
+
+        <!-- Center Elevated White Card with Authentic Scannable QR Code (Clickable to Lightbox Zoom) -->
+        <div class="s6-qr-wrap mt-5 sm:mt-7 flex flex-col items-center">
+          <button type="button" id="open-qr-lightbox" class="s6-qr-btn group relative p-4 sm:p-5 rounded-3xl bg-white border border-slate-200/80 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.14)] cursor-pointer transition-transform duration-200 hover:-translate-y-1" aria-label="ขยาย QR Code LINE OA เต็มหน้าจอเพื่อสแกน">
+            <img id="slide-qr-img" class="s6-qr-img qr-crisp w-36 h-36 sm:w-44 sm:h-44 rounded-xl block" alt="QR Code สำหรับเพิ่มเพื่อนและทดลองใช้งาน LINE OA DENT Smart Service (https://lin.ee/89EneA8)" />
+            <span class="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-slate-400 group-hover:text-purple-600 transition-colors">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+              คลิกเพื่อขยาย QR เต็มจอ
+            </span>
+          </button>
+
+          <!-- Caption (Matches PDF Page 6) -->
+          <p class="s6-caption mt-4 sm:mt-5 text-base sm:text-xl font-bold text-slate-900">
+            สแกนเพื่อดูคู่มือและทดลองใช้งาน <span class="text-emerald-500 font-extrabold">LINE OA</span> อัจฉริยะ
+          </p>
+
+          <!-- Direct Clickable Link -->
+          <a href="https://lin.ee/89EneA8" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-purple-700 hover:text-emerald-600 underline decoration-purple-300 underline-offset-4">
+            https://lin.ee/89EneA8
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+
+        <!-- Organization Footer -->
+        <footer class="s6-footer mt-5 sm:mt-6 text-xs sm:text-sm font-medium text-slate-500">
+          ฝ่ายโสตศึกษา คณะทันตแพทยศาสตร์ มหาวิทยาลัยเชียงใหม่ (DENT CMU)
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================================================================
+       MINIMALIST FLOATING PRESENTER CONTROL BAR (Bottom Center)
+  ================================================================== -->
+  <nav class="control-bar" aria-label="ตัวควบคุมการนำเสนอ">
+    <button type="button" id="btn-prev" class="ctrl-btn" aria-label="สไลด์ก่อนหน้า" title="ก่อนหน้า (← / PageUp)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+
+    <!-- Pagination Dots (1-6) -->
+    <div id="pagination-dots" class="flex items-center" role="group" aria-label="เลือกสไลด์">
+      <button type="button" class="dot-btn" data-goto="1" aria-label="ไปยังสไลด์ 1" aria-current="step"><span class="dot-visual"></span></button>
+      <button type="button" class="dot-btn" data-goto="2" aria-label="ไปยังสไลด์ 2"><span class="dot-visual"></span></button>
+      <button type="button" class="dot-btn" data-goto="3" aria-label="ไปยังสไลด์ 3"><span class="dot-visual"></span></button>
+      <button type="button" class="dot-btn" data-goto="4" aria-label="ไปยังสไลด์ 4"><span class="dot-visual"></span></button>
+      <button type="button" class="dot-btn" data-goto="5" aria-label="ไปยังสไลด์ 5"><span class="dot-visual"></span></button>
+      <button type="button" class="dot-btn" data-goto="6" aria-label="ไปยังสไลด์ 6"><span class="dot-visual"></span></button>
+    </div>
+
+    <span id="slide-counter" class="text-xs font-extrabold text-slate-600 px-1.5 tabular-nums select-none" aria-hidden="true">1 / 6</span>
+
+    <span class="h-5 w-px bg-slate-200 mx-0.5" aria-hidden="true"></span>
+
+    <!-- Offline Screenshot Gallery Button -->
+    <button type="button" id="btn-gallery" class="ctrl-btn" aria-label="เปิดแกลเลอรีภาพหน้าจอระบบจริงและอัปโหลดภาพ" title="ภาพหน้าจอระบบจริง (Offline Upload & Lightbox)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+      <span class="ctrl-label">ภาพระบบจริง</span>
+    </button>
+
+    <!-- 5-Minute Presenter Timer Toggle -->
+    <div class="inline-flex items-center">
+      <button type="button" id="btn-timer" class="ctrl-btn tabular-nums" aria-pressed="false" aria-label="เริ่มหรือหยุดตัวจับเวลานำเสนอ 5 นาที" title="จับเวลา 5 นาที (คลิกเริ่ม/หยุด)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M10 2h4"/></svg>
+        <span id="timer-display">05:00</span>
+      </button>
+      <button type="button" id="btn-timer-reset" class="ctrl-btn hidden !min-w-[28px] !px-1 text-slate-400 hover:text-slate-800" aria-label="รีเซ็ตเวลาเป็น 5 นาที" title="รีเซ็ต 05:00">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+    </div>
+
+    <!-- Pause / Resume Ambient Motion (WCAG 2.2.2) -->
+    <button type="button" id="btn-motion" class="ctrl-btn" aria-pressed="false" aria-label="หยุดหรือเล่นแอนิเมชันประกอบ" title="หยุด/เล่นแอนิเมชันประกอบ">
+      <svg id="icon-motion-pause" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+      <svg id="icon-motion-play" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+    </button>
+
+    <!-- Fullscreen Button -->
+    <button type="button" id="btn-fullscreen" class="ctrl-btn" aria-pressed="false" aria-label="สลับโหมดเต็มหน้าจอ" title="เต็มหน้าจอ (F)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    </button>
+
+    <button type="button" id="btn-next" class="ctrl-btn" aria-label="สไลด์ถัดไป" title="ถัดไป (→ / Space / PageDown)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </nav>
+
+  <!-- =================================================================
+       NATIVE <dialog> 1: INTERACTIVE DETAIL MODAL (Slides 1-5 Depth)
+  ================================================================== -->
+  <dialog id="detail-dialog" class="app-dialog" closedby="any" aria-labelledby="detail-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <div id="detail-dialog-kicker" class="text-xs font-extrabold uppercase tracking-wider text-purple-600 mb-1">DETAILS</div>
+        <h1 id="detail-dialog-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug m-0">รายละเอียดเชิงลึก</h1>
+      </div>
+      <button type="button" class="dialog-close-btn" data-close-dialog="detail-dialog" aria-label="ปิดหน้าต่างรายละเอียด">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div id="detail-dialog-body" class="dialog-body space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed"></div>
+  </dialog>
+
+  <!-- =================================================================
+       NATIVE <dialog> 2: FULL-SCREEN QR LIGHTBOX ZOOM (Slide 6)
+  ================================================================== -->
+  <dialog id="qr-dialog" class="app-dialog dialog-qr" closedby="any" aria-labelledby="qr-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 mb-0.5">DENT SMART SERVICE</div>
+        <h1 id="qr-dialog-title" class="text-lg sm:text-xl font-extrabold text-slate-900 m-0">สแกนเพิ่มเพื่อน LINE OA อัจฉริยะ</h1>
+      </div>
+      <button type="button" class="dialog-close-btn" data-close-dialog="qr-dialog" aria-label="ปิดหน้าต่างขยาย QR Code">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body flex flex-col items-center text-center">
+      <div class="p-5 rounded-3xl bg-white border border-slate-200 shadow-inner">
+        <img id="modal-qr-img" class="qr-crisp w-64 h-64 sm:w-80 sm:h-80 rounded-xl block" alt="QR Code ขนาดใหญ่สำหรับเพิ่มเพื่อน LINE OA DENT Smart Service (https://lin.ee/89EneA8)" />
+      </div>
+      <p class="mt-4 text-sm sm:text-base font-bold text-slate-800">
+        สแกนเพื่อดูคู่มือและทดลองใช้งาน <span class="text-emerald-600">LINE OA</span> อัจฉริยะ
+      </p>
+      <div class="mt-3 flex flex-wrap items-center justify-center gap-2.5">
+        <a href="https://lin.ee/89EneA8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold text-white shadow-sm" style="background: var(--grad-brand); min-block-size: 40px;">
+          เปิดลิงก์ https://lin.ee/89EneA8
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <button type="button" id="btn-copy-line-url" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 bg-slate-50 text-slate-700 text-sm font-bold hover:bg-slate-100 cursor-pointer" style="min-block-size: 40px;">
+          คัดลอกลิงก์
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =================================================================
+       NATIVE <dialog> 3: REAL SYSTEM SCREENSHOTS & OFFLINE UPLOAD GALLERY
+  ================================================================== -->
+  <dialog id="gallery-dialog" class="app-dialog dialog-wide" closedby="any" aria-labelledby="gallery-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <div class="text-xs font-extrabold uppercase tracking-wider text-purple-600 mb-0.5">REAL SYSTEM SHOWCASE &bull; OFFLINE READY</div>
+        <h1 id="gallery-dialog-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 m-0">แกลเลอรีภาพหน้าจอระบบจริง (อัปโหลด / วางภาพ &amp; ซูมเต็มจอ)</h1>
+      </div>
+      <button type="button" class="dialog-close-btn" data-close-dialog="gallery-dialog" aria-label="ปิดหน้าต่างแกลเลอรีภาพระบบจริง">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p class="text-xs sm:text-sm text-slate-500 mb-4">
+        ลากไฟล์ภาพมาวาง (Drag &amp; Drop) หรือกดเลือกรูปจากเครื่องได้ทันทีเพื่อนำเสนอแบบ Offline คลิกที่ภาพเพื่อขยาย Lightbox เต็มหน้าจอ
+      </p>
+      <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <input type="file" id="gallery-file-input" accept="image/*" class="sr-only" />
+    </div>
+  </dialog>
+
+  <!-- =================================================================
+       NATIVE <dialog> 4: IMAGE LIGHTBOX ZOOM (Stacked Top-Layer)
+  ================================================================== -->
+  <dialog id="lightbox-dialog" class="app-dialog dialog-lightbox" closedby="any" aria-labelledby="lightbox-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 mb-0.5">LIGHTBOX ZOOM</div>
+        <h1 id="lightbox-dialog-title" class="text-lg sm:text-xl font-extrabold text-slate-900 m-0">ภาพหน้าจอระบบจริง</h1>
+      </div>
+      <button type="button" class="dialog-close-btn" data-close-dialog="lightbox-dialog" aria-label="ปิดหน้าต่างซูมภาพ">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body flex flex-col items-center justify-center bg-slate-50/70">
+      <img id="lightbox-img" class="max-w-full max-h-[68dvh] rounded-2xl object-contain shadow-md bg-white" alt="" />
+      <p id="lightbox-caption" class="mt-3 text-sm text-slate-600 text-center font-medium"></p>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // 1. AUTHENTIC VERIFIED ASSETS (LINE OA QR: https://lin.ee/89EneA8)
+      // =====================================================================
+      const AUTHENTIC_QR_DATA_URI = "data:image/png;base64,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";
+
+      // =====================================================================
+      // 2. VERIFIED PROJECT DETAIL MODAL DATA (Slides 1–5 Interactive Depth)
+      // =====================================================================
+      const DETAIL_CONTENT = {
+        'stat-rooms': {
+          kicker: 'VERIFIED METRIC • ROOM COVERAGE',
+          title: 'ครอบคลุมพื้นที่ห้องเรียนและสตูดิโอ 12 ห้อง',
+          html: `
+            <p>ระบบ <strong>Smart Classroom Service Platform</strong> เชื่อมต่อการควบคุมอุปกรณ์อัตโนมัติและระบบจองห้องเรียนครอบคลุม <strong>12 ห้องหลัก</strong> ของคณะทันตแพทยศาสตร์ มหาวิทยาลัยเชียงใหม่</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-100">
+                <div class="text-2xl font-extrabold text-purple-700">11 ห้อง</div>
+                <div class="text-xs font-semibold text-slate-600 mt-1">ห้องบรรยายหลัก เชื่อม IoT เปิด-ปิดอัตโนมัติตามตารางสอน</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+                <div class="text-2xl font-extrabold text-emerald-700">1 ห้อง</div>
+                <div class="text-xs font-semibold text-slate-600 mt-1">ห้องสตูดิโอบันทึกสื่อการสอนและถ่ายทอดสด</div>
+              </div>
+            </div>
+          `
+        },
+        'stat-bookings': {
+          kicker: 'VERIFIED METRIC • REAL ADOPTION',
+          title: 'รองรับการจองใช้งานจริงสะสม 51,222 ครั้ง',
+          html: `
+            <p>ข้อมูลการใช้งานจริงจากระบบจองห้องเรียนออนไลน์ <a href="https://classroom.dent.cmu.ac.th" target="_blank" rel="noopener noreferrer" class="font-bold text-purple-700 underline">classroom.dent.cmu.ac.th</a> พร้อมรองรับการ Import ตารางสอนจาก Excel และแสดงผลอัตโนมัติบนจอ Display หน้าห้อง (<a href="https://classroom.dent.cmu.ac.th/schedule/all" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-700 underline">/schedule/all</a>)</p>
+          `
+        },
+        'stat-iot': {
+          kicker: 'VERIFIED METRIC • IOT AUTOMATION',
+          title: 'เปิด-ปิดอุปกรณ์อัตโนมัติ 100% (±15 นาที)',
+          html: `
+            <p><strong>Home Assistant</strong> ดึงตารางจาก Web Booking มาสั่งเปิด-ปิดไฟ เครื่องปรับอากาศ และระบบโสตฯ ล่วงหน้า <strong>15 นาทีก่อนเรียน</strong> และปิดอัตโนมัติ <strong>15 นาทีหลังเลิกเรียน</strong> หรือเมื่อมีการยกเลิกการจอง พร้อมควบคุมผ่านแอป <strong>Tuya Smart</strong></p>
+          `
+        },
+        'stat-ai': {
+          kicker: 'VERIFIED METRIC • 24/7 HYBRID SERVICE',
+          title: 'บริการ 24/7 ด้วย AI Multi-Agent + Human-in-the-Loop',
+          html: `
+            <p>ใช้ <strong>n8n Router Agent</strong> คัดแยกคำขอ 4 กลุ่ม (จองห้อง / แจ้งปัญหาห้อง / บริการ Zoom / ติดต่อเจ้าหน้าที่) ตอบด้วยฐานความรู้จริงจาก <strong>Supabase pgvector (RAG)</strong> และสลับให้เจ้าหน้าที่เข้าตอบเองได้ทันทีด้วยคำสั่ง <code>ยกเลิก ai</code> / <code>เปิด ai</code> (พร้อม Timeout 60 วินาทีป้องกันแชทค้าง)</p>
+          `
+        },
+        'pain-repetitive': {
+          kicker: 'PAIN POINT 01 • REPETITIVE TASKS',
+          title: 'คำถามซ้ำซ้อนและข้อจำกัดนอกเวลาราชการ',
+          html: `
+            <p>อาจารย์และนักศึกษาสอบถามเรื่องเดิมซ้ำ ๆ ทุกวัน เช่น ขั้นตอนการจองห้อง, การตั้งค่า Zoom, การเชื่อมต่อ HDMI และการใช้งานอุปกรณ์ในห้องบรรยาย</p>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+              <div class="font-bold text-slate-900">ผลกระทบหลักในอดีต:</div>
+              <ul class="list-disc pl-5 space-y-1 text-slate-600 text-sm">
+                <li>เจ้าหน้าที่ต้องคอยตอบคำถามซ้ำเดิมตลอดวัน ทำให้เสียเวลาจากงานพัฒนาระบบ</li>
+                <li>นอกเวลาราชการ (~67% ของวัน) ไม่มีผู้ตอบทันทีเมื่อผู้ใช้ต้องการคู่มือหรือข้อมูลด่วน</li>
+              </ul>
+            </div>
+          `
+        },
+        'pain-manual': {
+          kicker: 'PAIN POINT 02 • MANUAL OPERATIONS',
+          title: 'การเปิด-ปิดห้องด้วยมือและงานรูทีนซ้ำซ้อน',
+          html: `
+            <p>ในอดีตระบบควบคุมห้องเรียนเป็นแบบ <strong>0% Automation</strong> เจ้าหน้าที่ต้องถือพวงกุญแจเดินเปิด-ปิดห้องบรรยายและอุปกรณ์โสตฯ ทีละห้องตามตารางสอนทุกวัน รวมถึงนอกเวลาราชการและวันหยุด</p>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+              <div class="font-bold text-slate-900">ปัญหาที่เกิดควบคู่กัน:</div>
+              <ul class="list-disc pl-5 space-y-1 text-slate-600 text-sm">
+                <li>การสรุปและส่งตารางงานฝ่ายโสตฯ ประจำวันต้องทำด้วยมือทุกวัน</li>
+                <li>ข้อมูลการแจ้งซ่อมกระจัดกระจาย ช่างอัปเดตสถานะลำบาก ผู้แจ้งไม่ทราบความคืบหน้า</li>
+              </ul>
+            </div>
+          `
+        },
+        'pain-wasted': {
+          kicker: 'PAIN POINT 03 • WASTED RESOURCES',
+          title: 'สูญเสียพลังงานไฟฟ้าและล่าช้าในการแก้ปัญหาหน้างาน',
+          html: `
+            <p>เมื่อยกเลิกคลาสหรือเลิกเรียนเร็วกว่ากำหนด ระบบไฟและเครื่องปรับอากาศมักถูกเปิดทิ้งไว้โดยไม่จำเป็น รวมถึงเมื่อเกิดปัญหาอุปกรณ์ เจ้าหน้าที่ต้องเดินทางไปตรวจสอบหน้างานทุกครั้ง</p>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+              <div class="font-bold text-slate-900">จุดที่สูญเสียทรัพยากร:</div>
+              <ul class="list-disc pl-5 space-y-1 text-slate-600 text-sm">
+                <li>ค่าไฟฟ้าเพิ่มสูงจากการเปิดอุปกรณ์ทิ้งไว้และอุปกรณ์สึกหรอจากการใช้งานผิดวิธี</li>
+                <li>เกิดความล่าช้าในการเดินทางไปแก้ปัญหาเฉพาะหน้า ส่งผลต่อความต่อเนื่องของการเรียนการสอน</li>
+              </ul>
+            </div>
+          `
+        },
+        'wf-1': {
+          kicker: 'STEP 01 • FRONT DOOR & WEB BOOKING',
+          title: 'Web Booking — ระบบจองห้องเรียนรวมศูนย์',
+          html: `
+            <p>ศูนย์กลางจัดการตารางใช้ห้องเรียนทั้งหมดผ่าน <a href="https://classroom.dent.cmu.ac.th" target="_blank" rel="noopener noreferrer" class="font-bold text-purple-700 underline">classroom.dent.cmu.ac.th</a> เชื่อมโยงเข้ากับหน้าบ้าน LINE OA Rich Menu ให้ผู้ใช้งานเข้าถึงได้ในคลิกเดียว</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-2xl bg-purple-50/70 border border-purple-100">
+                <div class="text-xs font-extrabold text-purple-700">นำเข้าข้อมูลรวดเร็ว</div>
+                <div class="text-sm text-slate-700 mt-1">รองรับการจองออนไลน์และ Import ตารางสอนผ่านไฟล์ Excel</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-100">
+                <div class="text-xs font-extrabold text-blue-700">จอ Display หน้าห้อง</div>
+                <div class="text-sm text-slate-700 mt-1">แสดงตารางเรียนแบบเรียลไทม์ผ่าน <code>/schedule/all</code></div>
+              </div>
+            </div>
+            <div class="text-xs font-semibold text-slate-500">สถิติจริง: รองรับการจองสะสมแล้ว <strong>51,222 ครั้ง</strong> ใน 12 ห้อง</div>
+          `
+        },
+        'wf-2': {
+          kicker: 'STEP 02 • IOT AUTOMATION ENGINE',
+          title: 'IoT Home Assistant + Tuya Smart (100% Auto)',
+          html: `
+            <p>เชื่อมต่อ API ตารางเวลาจาก Web Booking เข้ากับ <strong>Home Assistant</strong> เพื่อควบคุมอุปกรณ์ไฟฟ้า แสงสว่าง และเครื่องปรับอากาศอัตโนมัติ 100%</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li><strong>ตั้งเวลาอัตโนมัติ ±15 นาที:</strong> เปิดห้องและอุปกรณ์ล่วงหน้า 15 นาทีก่อนเริ่มเรียน และตัดไฟอัตโนมัติหลังเลิกเรียนหรือเมื่อยกเลิกการจอง</li>
+              <li><strong>รองรับแอป Tuya Smart:</strong> ควบคุมอุปกรณ์ IoT และตรวจวัดพลังงานไฟฟ้าผ่าน Gateway Power Meter (บันทึกจริง <strong>5,210.56 kWh</strong> ที่ห้องบรรยาย 2)</li>
+            </ul>
+          `
+        },
+        'wf-3': {
+          kicker: 'STEP 03 • TELEMETRY & REMOTE OPS',
+          title: 'Control Center — ติดตามสถานะและสั่งการระยะไกล',
+          html: `
+            <p>ศูนย์ควบคุมกลางสำหรับฝ่ายโสตศึกษา ช่วยเฝ้าระวังสถานะอุปกรณ์และสั่งการแก้ไขปัญหาเฉพาะหน้าแบบ <strong>Remote Control</strong> ลดเวลาเดินทางไปยังหน้างาน</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-2xl bg-cyan-50/70 border border-cyan-100">
+                <div class="text-xs font-extrabold text-cyan-800">CO₂ &amp; Air Quality</div>
+                <div class="text-sm text-slate-700 mt-1">ตรวจวัดและควบคุมระบบเติมอากาศให้ระดับ CO₂ อยู่ในมาตรฐาน <strong>&le; 1,000 ppm</strong></div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+                <div class="text-xs font-extrabold text-emerald-800">Remote Support</div>
+                <div class="text-sm text-slate-700 mt-1">ตรวจสอบและรีเซ็ตสถานะอุปกรณ์จากห้องควบคุมกลางทันที</div>
+              </div>
+            </div>
+          `
+        },
+        'wf-4': {
+          kicker: 'STEP 04 • AI MULTI-AGENT + RAG + HUMAN',
+          title: 'LINE OA Multi-Agent + RAG & Repair-Ticketing',
+          html: `
+            <p>ผู้ช่วยห้องเรียนอัจฉริยะ 24 ชั่วโมงบน LINE Official Account ที่ผสานพลัง AI กับเจ้าหน้าที่อย่างไร้รอยต่อ</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li><strong>n8n Router Agent (Intent Detection):</strong> คัดแยกคำขอ 4 กลุ่ม (จองห้อง / แจ้งปัญหาห้อง / บริการ Zoom / ติดต่อเจ้าหน้าที่) พร้อม Quick Reply</li>
+              <li><strong>Supabase pgvector RAG + Gemini Embeddings:</strong> ดึงคู่มือและฐานความรู้จริงของฝ่ายโสตฯ มาตอบอย่างแม่นยำ ลดปัญหา AI ตอบมั่ว</li>
+              <li><strong>Human-in-the-Loop (60s Timeout):</strong> เจ้าหน้าที่พิมพ์ <code>ยกเลิก ai</code> เพื่อเข้าตอบเคสซับซ้อน และพิมพ์ <code>เปิด ai</code> เพื่อส่งคืนระบบ พร้อม Timeout 60 วินาที</li>
+              <li><strong>End-to-End Repair-Ticketing:</strong> n8n Form &rarr; Google Sheets &rarr; <strong>Flex Message ปุ่ม Postback</strong> ให้ช่างกดรับ/ปิดงานในกลุ่มไลน์ &rarr; ส่งอีเมลแจ้งสถานะอัตโนมัติ และส่งตารางงานประจำวันอัตโนมัติ</li>
+            </ul>
+          `
+        },
+        'impact-evidence': {
+          kicker: 'VERIFIED EVIDENCE • REAL PROJECT METRICS',
+          title: 'หลักฐานตัวเลขจริงและคุณค่าเชิงประจักษ์ (DENT CMU)',
+          html: `
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div class="p-3 rounded-2xl bg-purple-50/70 border border-purple-100 text-center">
+                <div class="text-xl font-extrabold text-purple-700">51,222</div>
+                <div class="text-[11px] font-semibold text-slate-600 mt-0.5">การจองสะสม</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-blue-50/70 border border-blue-100 text-center">
+                <div class="text-xl font-extrabold text-blue-700">12 ห้อง</div>
+                <div class="text-[11px] font-semibold text-slate-600 mt-0.5">11 บรรยาย + 1 สตูดิโอ</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-cyan-50/70 border border-cyan-100 text-center">
+                <div class="text-xl font-extrabold text-cyan-700">5,210.56</div>
+                <div class="text-[11px] font-semibold text-slate-600 mt-0.5">kWh (บรรยาย 2)</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-100 text-center">
+                <div class="text-xl font-extrabold text-emerald-700">&le; 1,000</div>
+                <div class="text-[11px] font-semibold text-slate-600 mt-0.5">CO₂ ppm มาตรฐาน</div>
+              </div>
+            </div>
+            <div class="space-y-2.5 pt-1">
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div class="text-xs font-extrabold text-slate-900">1. Open-Source &amp; Self-Hosted ลดต้นทุนลิขสิทธิ์</div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">พัฒนาด้วยเครื่องมือ Open-Source (n8n, Supabase pgvector, Home Assistant, Python FastAPI) ควบคุมข้อมูลเองได้ ไม่ต้องพึ่งพาซอฟต์แวร์เชิงพาณิชย์ราคาแพง</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div class="text-xs font-extrabold text-slate-900">2. ยกระดับความพร้อมบริการจาก ~33% เป็น 100% (24/7)</div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">เปลี่ยนจากบริการเฉพาะเวลาราชการ สู่ระบบ AI Multi-Agent + RAG พร้อมสลับเข้าสู่เจ้าหน้าที่คนจริงได้ภายในคลิกเดียว (Timeout 60 วินาที)</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div class="text-xs font-extrabold text-slate-900">3. ลดงานรูทีนและการแจ้งซ่อมตกหล่น</div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">ส่งตารางงานประจำวันแบบ Flex Message อัตโนมัติ และติดตามใบแจ้งซ่อมครบวงจรผ่าน Postback + อีเมลแจ้งสถานะ</p>
+              </div>
+            </div>
+          `
+        },
+        'km-1': {
+          kicker: 'MILESTONE 01 • KNOWLEDGE MANAGEMENT',
+          title: 'การจัดการความรู้และวิวัฒนาการระบบ (ต.ค. 2568 – พ.ย. 2569)',
+          html: `
+            <p>รวบรวมองค์ความรู้ คู่มือการใช้งานอุปกรณ์ คำถามที่พบบ่อย (FAQ) และแนวปฏิบัติที่ดี (Best Practice) จัดเก็บใน <strong>Supabase Vector Store (pgvector RAG)</strong> เพื่อเปลี่ยนความรู้แฝงของเจ้าหน้าที่ให้เป็นบริการอัจฉริยะที่ทำงานเชิงรุก</p>
+            <div class="space-y-2 text-xs sm:text-sm">
+              <div class="flex gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100"><span class="font-extrabold text-purple-700 shrink-0 w-24">ต.ค.–พ.ย. 68</span><span>จุดเริ่มต้น LINE OA FAQ + Gemini AI Agent ผ่าน n8n และส่งตารางงานอัตโนมัติ</span></div>
+              <div class="flex gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100"><span class="font-extrabold text-indigo-700 shrink-0 w-24">ก.พ.–มี.ค. 69</span><span>ปรับโฉม Rich Menu + Intent Detection 4 กลุ่ม + Supabase RAG + โหมดสลับคนจริง (60s)</span></div>
+              <div class="flex gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100"><span class="font-extrabold text-cyan-700 shrink-0 w-24">พ.ค. 69</span><span>ระบบ Repair-Ticketing (Flex Postback + Email) และทดลอง LINE LIFF Voice Agent</span></div>
+              <div class="flex gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100"><span class="font-extrabold text-emerald-700 shrink-0 w-24">มิ.ย.–พ.ย. 69</span><span>ขยายผลสู่งานพัฒนาคุณภาพนักศึกษา เชื่อม SmartClassroom เต็มระบบ &amp; ออกแบบ Face Recognition Photobooth Bot</span></div>
+            </div>
+          `
+        },
+        'km-2': {
+          kicker: 'MILESTONE 02 • SCALING MODEL',
+          title: 'การถ่ายทอดต้นแบบและขยายผลข้ามหน่วยงาน (KM Scaling)',
+          html: `
+            <p>สรุปสถาปัตยกรรม <strong>n8n + Supabase pgvector RAG + Gemini Embeddings + LINE OA</strong> ให้เป็นต้นแบบมาตรฐาน (Reusable Blueprint) ที่หน่วยงานอื่นนำไปปรับใช้ได้ทันที</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+                <div class="text-xs font-extrabold text-emerald-700 uppercase">ขยายผลสำเร็จแล้ว (มิ.ย. 2569)</div>
+                <div class="font-bold text-slate-900 mt-1">งานพัฒนาคุณภาพนักศึกษา</div>
+                <p class="text-xs text-slate-600 mt-1">คณะทันตแพทยศาสตร์ มช. นำต้นแบบไปสร้าง LINE OA RAG Chatbot ให้บริการนักศึกษาตลอด 24 ชม.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-100">
+                <div class="text-xs font-extrabold text-blue-700 uppercase">เตรียมขยายผลข้ามคณะ</div>
+                <div class="font-bold text-slate-900 mt-1">คณะอุตสาหกรรมเกษตร &amp; หน่วยงานใน มช.</div>
+                <p class="text-xs text-slate-600 mt-1">แลกเปลี่ยนเรียนรู้และถ่ายทอดต้นแบบการเชื่อมต่อห้องเรียนอัจฉริยะและ AI Service</p>
+              </div>
+            </div>
+          `
+        },
+        'km-3': {
+          kicker: 'MILESTONE 03 • CMU KM EXPO 2026 & NEXT INNOVATION',
+          title: 'เป้าหมาย CMU KM Expo 2026 & นวัตกรรมต่อยอด (Smart & Green)',
+          html: `
+            <p>ยกระดับนวัตกรรมของคณะทันตแพทยศาสตร์สู่เวทีระดับมหาวิทยาลัย <strong>CMU KM Expo 2026</strong> พร้อม 3 แผนต่อยอดเชิงรุก:</p>
+            <div class="space-y-2.5">
+              <div class="p-3.5 rounded-2xl bg-purple-50/60 border border-purple-100">
+                <div class="font-bold text-slate-900">1. Predictive Maintenance</div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">วิเคราะห์ข้อมูลสถิติการใช้งานอุปกรณ์จาก Home Assistant เพื่อคาดการณ์และบำรุงรักษาก่อนอุปกรณ์ชำรุด</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-cyan-50/60 border border-cyan-100">
+                <div class="font-bold text-slate-900">2. Face Recognition Photobooth Bot ("สแกนหน้าหารูป")</div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">พัฒนาด้วย Python FastAPI + InsightFace (<code>buffalo_l</code>) + OpenCV + Qdrant/FAISS ส่งภาพกิจกรรมกลับทาง LINE Flex Carousel</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-100">
+                <div class="font-bold text-slate-900">3. LINE LIFF Voice Agent &amp; Smart Green Faculty</div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">สั่งงานและสอบถามด้วยเสียงผ่าน Whisper + n8n พร้อมขยายสู่ห้องประชุม/ห้องปฏิบัติการลดพลังงานอย่างยั่งยืนตามเป้าหมาย SDGs</p>
+              </div>
+            </div>
+          `
+        }
+      };
+
+      // =====================================================================
+      // 3. WORKFLOW TOUR DATA (Slide 3)
+      // =====================================================================
+      const WORKFLOW_TOUR = [
+        { step: 1, key: 'wf-1', label: '01 Web Booking', text: 'classroom.dent.cmu.ac.th จองออนไลน์ + Import Excel + จอ Display หน้าห้อง (51,222 การจอง)' },
+        { step: 2, key: 'wf-2', label: '02 IoT Home Assistant', text: 'เปิด-ปิดไฟ แอร์ และอุปกรณ์โสตฯ อัตโนมัติ 100% ตามตาราง (±15 นาที) รองรับแอป Tuya Smart' },
+        { step: 3, key: 'wf-3', label: '03 Control Center', text: 'ติดตามสถานะห้องเรียน 12 ห้อง สั่งการ Remote Control และควบคุมระดับ CO₂ ≤ 1,000 ppm' },
+        { step: 4, key: 'wf-4', label: '04 LINE OA AI + RAG', text: 'n8n Router Agent + Supabase pgvector RAG ตอบ 24 ชม. + สลับคนจริง (60s) + แจ้งซ่อม Flex Postback' }
+      ];
+
+      // =====================================================================
+      // 4. OFFLINE REAL SCREENSHOT GALLERY SLOTS
+      // =====================================================================
+      const GALLERY_STORAGE_KEY = 'dent_km2026_gallery_v1';
+      const GALLERY_SLOTS = [
+        {
+          id: 'web-booking',
+          title: 'Web Booking & Room Display',
+          subtitle: 'หน้าจองห้อง 12 ห้อง (classroom.dent.cmu.ac.th) และจอ Display หน้าห้อง',
+          badge: '01 WEB',
+          accent: '#7C3AED'
+        },
+        {
+          id: 'iot-tuya-co2',
+          title: 'IoT Tuya Smart & Air Quality (CO₂)',
+          subtitle: 'แอปควบคุมอุปกรณ์อัตโนมัติ ±15 นาที และกราฟตรวจวัด CO₂ ≤ 1,000 ppm',
+          badge: '02 IOT',
+          accent: '#2563EB'
+        },
+        {
+          id: 'line-oa-rag',
+          title: 'LINE OA Rich Menu & AI Chatbot',
+          subtitle: 'หน้าจอ Rich Menu, AI Multi-Agent + RAG และการแจ้งซ่อมแบบ Flex Message',
+          badge: '03 LINE OA',
+          accent: '#06B6D4'
+        },
+        {
+          id: 'energy-dashboard',
+          title: 'Energy Dashboard (5,210.56 kWh)',
+          subtitle: 'แดชบอร์ด Gateway Power Meter ห้องบรรยาย 2 และสถิติการประหยัดพลังงาน',
+          badge: '04 ENERGY',
+          accent: '#10B981'
+        }
+      ];
+
+      let galleryImages = {};
+      try {
+        const saved = localStorage.getItem(GALLERY_STORAGE_KEY);
+        if (saved) galleryImages = JSON.parse(saved) || {};
+      } catch (_) {
+        galleryImages = {};
+      }
+
+      // =====================================================================
+      // 5. MODERN WEB GUIDANCE DIALOG ENGINE
+      //    - Native showModal() + closedby="any"
+      //    - Safari pointerdown+pointerup light-dismiss fallback
+      //    - Firefox/Safari data-closing exit animation fallback
+      //    - returnValue reset on close
+      // =====================================================================
+      const SUPPORTS_CLOSEDBY = 'closedBy' in HTMLDialogElement.prototype;
+      const SUPPORTS_TOP_LAYER_EXIT =
+        typeof CSS !== 'undefined' &&
+        CSS.supports('overlay', 'auto') &&
+        CSS.supports('transition-behavior', 'allow-discrete');
+
+      function isOutsideDialog(dialog, event) {
+        const rect = dialog.getBoundingClientRect();
+        return (
+          event.clientX < rect.left ||
+          event.clientX > rect.right ||
+          event.clientY < rect.top ||
+          event.clientY > rect.bottom
+        );
+      }
+
+      function closeDialogGracefully(dialog) {
+        if (!dialog || !dialog.open) return;
+        if (SUPPORTS_TOP_LAYER_EXIT) {
+          dialog.close();
+          return;
+        }
+        // Exit transition fallback for browsers lacking discrete display/overlay exit
+        if (dialog.hasAttribute('data-closing')) return;
+        dialog.setAttribute('data-closing', '');
+        const anims = typeof dialog.getAnimations === 'function' ? dialog.getAnimations() : [];
+        if (anims.length === 0) {
+          dialog.removeAttribute('data-closing');
+          dialog.close();
+          return;
+        }
+        Promise.allSettled(anims.map((a) => a.finished)).then(() => {
+          dialog.removeAttribute('data-closing');
+          if (dialog.open) dialog.close();
+        });
+      }
+
+      function setupDialogEnhancements(dialog) {
+        if (!dialog) return;
+
+        // Always reset returnValue on close
+        dialog.addEventListener('close', () => {
+          dialog.returnValue = '';
+          dialog.removeAttribute('data-closing');
+        });
+
+        // Graceful cancel animation fallback when top-layer exit unsupported
+        if (!SUPPORTS_TOP_LAYER_EXIT) {
+          dialog.addEventListener('cancel', (e) => {
+            e.preventDefault();
+            closeDialogGracefully(dialog);
+          });
+        }
+
+        // Mandatory Safari light-dismiss fallback (pointerdown + pointerup outside rect)
+        if (!SUPPORTS_CLOSEDBY) {
+          let pointerDownOutside = false;
+          dialog.addEventListener('pointerdown', (e) => {
+            pointerDownOutside = e.target === dialog && isOutsideDialog(dialog, e);
+          });
+          dialog.addEventListener('pointerup', (e) => {
+            if (pointerDownOutside && e.target === dialog && isOutsideDialog(dialog, e)) {
+              closeDialogGracefully(dialog);
+            }
+            pointerDownOutside = false;
+          });
+        }
+      }
+
+      const detailDialog = document.getElementById('detail-dialog');
+      const qrDialog = document.getElementById('qr-dialog');
+      const galleryDialog = document.getElementById('gallery-dialog');
+      const lightboxDialog = document.getElementById('lightbox-dialog');
+
+      [detailDialog, qrDialog, galleryDialog, lightboxDialog].forEach(setupDialogEnhancements);
+
+      document.querySelectorAll('[data-close-dialog]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.getAttribute('data-close-dialog'));
+          closeDialogGracefully(target);
+        });
+      });
+
+      function anyDialogOpen() {
+        return Boolean(document.querySelector('dialog[open]'));
+      }
+
+      // Inject Authentic QR Code Data URI into Slide 6 & QR Lightbox
+      const slideQrImg = document.getElementById('slide-qr-img');
+      const modalQrImg = document.getElementById('modal-qr-img');
+      if (slideQrImg) slideQrImg.src = AUTHENTIC_QR_DATA_URI;
+      if (modalQrImg) modalQrImg.src = AUTHENTIC_QR_DATA_URI;
+
+      // =====================================================================
+      // 6. SLIDE NAVIGATION, COUNT-UP & LIVE ANNOUNCER
+      // =====================================================================
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      let currentSlide = 1;
+
+      const progressFill = document.getElementById('top-progress-fill');
+      const slideCounter = document.getElementById('slide-counter');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const dotButtons = Array.from(document.querySelectorAll('.dot-btn'));
+      const announcer = document.getElementById('slide-announcer');
+
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let countUpRafIds = [];
+
+      function formatCountNumber(val, decimals, useComma) {
+        const fixed = decimals > 0 ? val.toFixed(decimals) : String(Math.round(val));
+        if (!useComma) return fixed;
+        const parts = fixed.split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return parts.join('.');
+      }
+
+      function runCountUp(slideEl) {
+        countUpRafIds.forEach((id) => cancelAnimationFrame(id));
+        countUpRafIds = [];
+
+        const els = slideEl.querySelectorAll('.count-up');
+        const instant = reducedMotionQuery.matches || document.documentElement.getAttribute('data-motion-paused') === 'true';
+
+        els.forEach((el) => {
+          const target = parseFloat(el.getAttribute('data-target') || '0');
+          const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+          const useComma = el.getAttribute('data-format') === 'comma';
+          const suffix = el.getAttribute('data-suffix') || '';
+
+          if (instant) {
+            el.textContent = formatCountNumber(target, decimals, useComma) + suffix;
+            return;
+          }
+
+          const duration = 900;
+          const start = performance.now();
+          const tick = (now) => {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = formatCountNumber(target * eased, decimals, useComma) + suffix;
+            if (p < 1) {
+              const id = requestAnimationFrame(tick);
+              countUpRafIds.push(id);
+            } else {
+              el.textContent = formatCountNumber(target, decimals, useComma) + suffix;
+            }
+          };
+          const id = requestAnimationFrame(tick);
+          countUpRafIds.push(id);
+        });
+      }
+
+      function goToSlide(targetNum, announce = true) {
+        const nextNum = Math.max(1, Math.min(totalSlides, targetNum));
+        const direction = nextNum >= currentSlide ? 1 : -1;
+        currentSlide = nextNum;
+
+        slides.forEach((slide, idx) => {
+          const num = idx + 1;
+          const active = num === currentSlide;
+          slide.classList.toggle('from-left', direction < 0 && !active);
+          slide.classList.toggle('is-active', active);
+          if (active) {
+            slide.removeAttribute('inert');
+            slide.scrollTop = 0;
+          } else {
+            slide.setAttribute('inert', '');
+          }
+        });
+
+        // Update Top Progress Bar (scaleX)
+        if (progressFill) {
+          progressFill.style.transform = `scaleX(${currentSlide / totalSlides})`;
+        }
+
+        // Update Counter & Buttons
+        if (slideCounter) slideCounter.textContent = `${currentSlide} / ${totalSlides}`;
+        if (btnPrev) btnPrev.disabled = currentSlide === 1;
+        if (btnNext) btnNext.disabled = currentSlide === totalSlides;
+
+        // Update Pagination Dots
+        dotButtons.forEach((btn) => {
+          const n = parseInt(btn.getAttribute('data-goto'), 10);
+          if (n === currentSlide) {
+            btn.setAttribute('aria-current', 'step');
+          } else {
+            btn.removeAttribute('aria-current');
+          }
+        });
+
+        // Update document title & live region
+        const activeSlideEl = slides[currentSlide - 1];
+        const slideTitle = activeSlideEl.getAttribute('data-title') || '';
+        document.title = `(${currentSlide}/${totalSlides}) ${slideTitle} — DENT Smart Service`;
+
+        if (announce && announcer) {
+          announcer.textContent = `สไลด์ ${currentSlide} จาก ${totalSlides}: ${slideTitle}`;
+        }
+
+        // Trigger Count-Up on Slide 4
+        if (currentSlide === 4) {
+          runCountUp(activeSlideEl);
+        }
+      }
+
+      btnPrev.addEventListener('click', () => goToSlide(currentSlide - 1));
+      btnNext.addEventListener('click', () => goToSlide(currentSlide + 1));
+      dotButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          goToSlide(parseInt(btn.getAttribute('data-goto'), 10));
+        });
+      });
+
+      // =====================================================================
+      // 7. SLIDE-SPECIFIC INTERACTIONS (Slides 2, 3, 4, 6 & Modals)
+      // =====================================================================
+
+      // Detail Modal Trigger (Slides 1–5)
+      const detailKicker = document.getElementById('detail-dialog-kicker');
+      const detailTitle = document.getElementById('detail-dialog-title');
+      const detailBody = document.getElementById('detail-dialog-body');
+
+      function openDetailModal(key) {
+        const item = DETAIL_CONTENT[key];
+        if (!item) return;
+        detailKicker.textContent = item.kicker;
+        detailTitle.textContent = item.title;
+        detailBody.innerHTML = item.html;
+        detailDialog.showModal();
+      }
+
+      document.querySelectorAll('[data-open-detail]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const key = el.getAttribute('data-open-detail');
+          // On Slide 3, also highlight the node on wave
+          const wfStep = el.getAttribute('data-wf-step');
+          if (wfStep) {
+            highlightWorkflowStep(parseInt(wfStep, 10));
+          }
+          openDetailModal(key);
+        });
+      });
+
+      // Slide 2: Highlight tangled SVG threads on hover/focus
+      const painStage = document.getElementById('pain-stage');
+      document.querySelectorAll('.pain-pillar').forEach((pillar) => {
+        const idx = pillar.getAttribute('data-pain-index');
+        const setHover = () => painStage && painStage.setAttribute('data-hover', idx);
+        const clearHover = () => painStage && painStage.removeAttribute('data-hover');
+        pillar.addEventListener('mouseenter', setHover);
+        pillar.addEventListener('mouseleave', clearHover);
+        pillar.addEventListener('focus', setHover);
+        pillar.addEventListener('blur', clearHover);
+      });
+
+      // Slide 3: Interactive Step Tour (01 -> 02 -> 03 -> 04)
+      let currentTourIdx = -1;
+      const wfNodes = Array.from(document.querySelectorAll('.workflow-node'));
+      const wfTourBtn = document.getElementById('workflow-tour-btn');
+      const wfTourLabel = document.getElementById('workflow-tour-label');
+      const wfSpotlightBadge = document.getElementById('wf-spotlight-badge');
+      const wfSpotlightText = document.getElementById('wf-spotlight-text');
+      const wfSpotlightOpen = document.getElementById('wf-spotlight-open');
+
+      function highlightWorkflowStep(stepNum) {
+        currentTourIdx = stepNum - 1;
+        const info = WORKFLOW_TOUR[currentTourIdx];
+        wfNodes.forEach((node) => {
+          const n = parseInt(node.getAttribute('data-wf-step'), 10);
+          node.classList.toggle('is-spotlight', n === stepNum);
+        });
+        if (info) {
+          wfSpotlightBadge.textContent = info.label;
+          wfSpotlightText.textContent = info.text;
+          wfSpotlightOpen.classList.remove('hidden');
+          wfSpotlightOpen.onclick = () => openDetailModal(info.key);
+          wfTourLabel.textContent = stepNum < 4 ? `ถัดไป Step 0${stepNum + 1}` : 'เริ่ม Step Tour ใหม่';
+        }
+      }
+
+      if (wfTourBtn) {
+        wfTourBtn.addEventListener('click', () => {
+          const nextStep = (currentTourIdx + 1) % 4 + 1;
+          highlightWorkflowStep(nextStep);
+        });
+      }
+
+      // Slide 4: Before / Compare / After Focus Switcher
+      const impactTable = document.getElementById('impact-table');
+      const focusBtns = Array.from(document.querySelectorAll('.impact-focus-btn'));
+      focusBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-focus-mode');
+          if (impactTable) impactTable.setAttribute('data-focus', mode);
+          focusBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-white', active);
+            b.classList.toggle('shadow-xs', active);
+          });
+        });
+      });
+
+      // Slide 6: QR Lightbox Zoom & Copy Link
+      const openQrBtn = document.getElementById('open-qr-lightbox');
+      if (openQrBtn) {
+        openQrBtn.addEventListener('click', () => qrDialog.showModal());
+      }
+
+      const copyUrlBtn = document.getElementById('btn-copy-line-url');
+      if (copyUrlBtn) {
+        copyUrlBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText('https://lin.ee/89EneA8');
+            copyUrlBtn.textContent = 'คัดลอกแล้ว ✓';
+            setTimeout(() => { copyUrlBtn.textContent = 'คัดลอกลิงก์'; }, 1800);
+          } catch (_) {
+            copyUrlBtn.textContent = 'lin.ee/89EneA8';
+          }
+        });
+      }
+
+      // =====================================================================
+      // 8. REAL SYSTEM SCREENSHOTS & OFFLINE UPLOAD GALLERY + LIGHTBOX
+      // =====================================================================
+      const galleryGrid = document.getElementById('gallery-grid');
+      const galleryFileInput = document.getElementById('gallery-file-input');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxTitle = document.getElementById('lightbox-dialog-title');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      let pendingUploadSlotId = null;
+
+      function saveGallerySafe() {
+        try {
+          localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(galleryImages));
+        } catch (_) {
+          // Graceful in-memory fallback when localStorage quota is exceeded
+        }
+      }
+
+      function handleSlotFile(slotId, file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          galleryImages[slotId] = ev.target.result;
+          saveGallerySafe();
+          renderGallery();
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function openImageLightbox(src, title, caption) {
+        lightboxImg.src = src;
+        lightboxImg.alt = title;
+        lightboxTitle.textContent = title;
+        lightboxCaption.textContent = caption;
+        lightboxDialog.showModal();
+      }
+
+      function renderGallery() {
+        if (!galleryGrid) return;
+        galleryGrid.innerHTML = '';
+
+        GALLERY_SLOTS.forEach((slot) => {
+          const imgSrc = galleryImages[slot.id] || null;
+          const card = document.createElement('div');
+          card.className = 'drop-slot p-3.5 flex flex-col gap-2.5';
+
+          // Drag & Drop support
+          card.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            card.classList.add('is-dragover');
+          });
+          card.addEventListener('dragleave', () => card.classList.remove('is-dragover'));
+          card.addEventListener('drop', (e) => {
+            e.preventDefault();
+            card.classList.remove('is-dragover');
+            const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+            if (file) handleSlotFile(slot.id, file);
+          });
+
+          const header = document.createElement('div');
+          header.className = 'flex items-center justify-between gap-2';
+          header.innerHTML = `
+            <div class="min-w-0">
+              <span class="inline-block text-[10px] font-extrabold tracking-wider px-2 py-0.5 rounded-full text-white mb-1" style="background:${slot.accent}">${slot.badge}</span>
+              <h2 class="text-sm font-extrabold text-slate-900 truncate m-0">${slot.title}</h2>
+            </div>
+          `;
+          card.appendChild(header);
+
+          // Preview or Placeholder Box
+          const previewWrap = document.createElement('div');
+          previewWrap.className = 'relative w-full aspect-video rounded-xl bg-white border border-slate-200/80 overflow-hidden flex items-center justify-center';
+
+          if (imgSrc) {
+            const zoomBtn = document.createElement('button');
+            zoomBtn.type = 'button';
+            zoomBtn.className = 'w-full h-full p-0 border-0 bg-white cursor-zoom-in block';
+            zoomBtn.setAttribute('aria-label', `ขยายภาพ ${slot.title} เต็มหน้าจอ`);
+            const img = document.createElement('img');
+            img.src = imgSrc;
+            img.alt = slot.title;
+            img.className = 'w-full h-full object-contain';
+            zoomBtn.appendChild(img);
+            zoomBtn.addEventListener('click', () => openImageLightbox(imgSrc, slot.title, slot.subtitle));
+            previewWrap.appendChild(zoomBtn);
+          } else {
+            const emptyBtn = document.createElement('button');
+            emptyBtn.type = 'button';
+            emptyBtn.className = 'w-full h-full flex flex-col items-center justify-center gap-1.5 text-slate-400 hover:text-purple-700 hover:bg-purple-50/40 cursor-pointer p-4 transition-colors';
+            emptyBtn.innerHTML = `
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span class="text-xs font-bold">วางภาพที่นี่ หรือคลิกเพื่ออัปโหลดภาพจริง</span>
+              <span class="text-[11px] text-slate-400 text-center">${slot.subtitle}</span>
+            `;
+            emptyBtn.addEventListener('click', () => {
+              pendingUploadSlotId = slot.id;
+              galleryFileInput.click();
+            });
+            previewWrap.appendChild(emptyBtn);
+          }
+          card.appendChild(previewWrap);
+
+          // Action Row
+          const actions = document.createElement('div');
+          actions.className = 'flex items-center justify-between gap-2 pt-0.5';
+
+          const uploadBtn = document.createElement('button');
+          uploadBtn.type = 'button';
+          uploadBtn.className = 'px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer';
+          uploadBtn.style.minBlockSize = '32px';
+          uploadBtn.textContent = imgSrc ? 'เปลี่ยนภาพ' : 'เลือกไฟล์ภาพ';
+          uploadBtn.addEventListener('click', () => {
+            pendingUploadSlotId = slot.id;
+            galleryFileInput.click();
+          });
+          actions.appendChild(uploadBtn);
+
+          if (imgSrc) {
+            const rightGroup = document.createElement('div');
+            rightGroup.className = 'flex items-center gap-1.5';
+
+            const zoomTextBtn = document.createElement('button');
+            zoomTextBtn.type = 'button';
+            zoomTextBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-white cursor-pointer';
+            zoomTextBtn.style.background = 'var(--grad-brand)';
+            zoomTextBtn.style.minBlockSize = '32px';
+            zoomTextBtn.textContent = 'ขยายเต็มจอ';
+            zoomTextBtn.addEventListener('click', () => openImageLightbox(imgSrc, slot.title, slot.subtitle));
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 text-xs font-bold text-rose-600 hover:bg-rose-100 cursor-pointer';
+            delBtn.style.minBlockSize = '32px';
+            delBtn.textContent = 'ลบ';
+            delBtn.addEventListener('click', () => {
+              delete galleryImages[slot.id];
+              saveGallerySafe();
+              renderGallery();
+            });
+
+            rightGroup.appendChild(zoomTextBtn);
+            rightGroup.appendChild(delBtn);
+            actions.appendChild(rightGroup);
+          }
+
+          card.appendChild(actions);
+          galleryGrid.appendChild(card);
+        });
+      }
+
+      if (galleryFileInput) {
+        galleryFileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file && pendingUploadSlotId) {
+            handleSlotFile(pendingUploadSlotId, file);
+          }
+          galleryFileInput.value = '';
+        });
+      }
+
+      document.getElementById('btn-gallery').addEventListener('click', () => {
+        renderGallery();
+        galleryDialog.showModal();
+      });
+
+      // =====================================================================
+      // 9. 5-MINUTE PRESENTER TIMER (05:00 COUNTDOWN)
+      // =====================================================================
+      const TIMER_DEFAULT_SECONDS = 5 * 60;
+      let timerRemaining = TIMER_DEFAULT_SECONDS;
+      let timerInterval = null;
+      const btnTimer = document.getElementById('btn-timer');
+      const timerDisplay = document.getElementById('timer-display');
+      const btnTimerReset = document.getElementById('btn-timer-reset');
+
+      function updateTimerUI() {
+        const mins = String(Math.floor(timerRemaining / 60)).padStart(2, '0');
+        const secs = String(timerRemaining % 60).padStart(2, '0');
+        timerDisplay.textContent = `${mins}:${secs}`;
+        btnTimer.classList.toggle('text-amber-600', timerRemaining > 0 && timerRemaining <= 60);
+        btnTimer.classList.toggle('text-rose-600', timerRemaining === 0);
+        btnTimerReset.classList.toggle('hidden', timerRemaining === TIMER_DEFAULT_SECONDS && !timerInterval);
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        btnTimer.setAttribute('aria-pressed', 'false');
+        updateTimerUI();
+      }
+
+      btnTimer.addEventListener('click', () => {
+        if (timerInterval) {
+          stopTimer();
+          return;
+        }
+        if (timerRemaining <= 0) {
+          timerRemaining = TIMER_DEFAULT_SECONDS;
+        }
+        btnTimer.setAttribute('aria-pressed', 'true');
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining -= 1;
+            updateTimerUI();
+          } else {
+            stopTimer();
+          }
+        }, 1000);
+        updateTimerUI();
+      });
+
+      btnTimerReset.addEventListener('click', () => {
+        stopTimer();
+        timerRemaining = TIMER_DEFAULT_SECONDS;
+        updateTimerUI();
+      });
+
+      // =====================================================================
+      // 10. MOTION PAUSE TOGGLE (WCAG 2.2.2) & FULLSCREEN TOGGLE
+      // =====================================================================
+      const btnMotion = document.getElementById('btn-motion');
+      const iconMotionPause = document.getElementById('icon-motion-pause');
+      const iconMotionPlay = document.getElementById('icon-motion-play');
+
+      btnMotion.addEventListener('click', () => {
+        const paused = document.documentElement.getAttribute('data-motion-paused') === 'true';
+        const nextPaused = !paused;
+        document.documentElement.setAttribute('data-motion-paused', String(nextPaused));
+        btnMotion.setAttribute('aria-pressed', String(nextPaused));
+        iconMotionPause.classList.toggle('hidden', nextPaused);
+        iconMotionPlay.classList.toggle('hidden', !nextPaused);
+      });
+
+      const btnFullscreen = document.getElementById('btn-fullscreen');
+      async function toggleFullscreen() {
+        try {
+          if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+          } else {
+            await document.exitFullscreen();
+          }
+        } catch (_) {
+          // Ignore fullscreen API restrictions in embedded contexts
+        }
+      }
+      btnFullscreen.addEventListener('click', toggleFullscreen);
+      document.addEventListener('fullscreenchange', () => {
+        btnFullscreen.setAttribute('aria-pressed', String(Boolean(document.fullscreenElement)));
+      });
+
+      // =====================================================================
+      // 11. KEYBOARD (WIRELESS PRESENTER POINTER) & TOUCH SWIPE
+      // =====================================================================
+      document.addEventListener('keydown', (e) => {
+        // Guard 1: Do not hijack keys while any <dialog> is open
+        if (anyDialogOpen()) return;
+        // Guard 2: Ignore browser shortcuts with modifiers
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        // Guard 3: Ignore editable inputs
+        const activeTag = document.activeElement ? document.activeElement.tagName : '';
+        if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+        if (document.activeElement && document.activeElement.isContentEditable) return;
+
+        // Guard 4: Allow Space/Enter to activate focused buttons or links naturally
+        if (e.key === ' ' && (activeTag === 'BUTTON' || activeTag === 'A')) return;
+
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goToSlide(currentSlide + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+          e.preventDefault();
+          goToSlide(currentSlide - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goToSlide(1);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goToSlide(totalSlides);
+        } else if (e.key >= '1' && e.key <= '6') {
+          e.preventDefault();
+          goToSlide(parseInt(e.key, 10));
+        } else if (e.key === 'f' || e.key === 'F') {
+          e.preventDefault();
+          toggleFullscreen();
+        }
+      });
+
+      // Touch Swipe Navigation
+      let touchStartX = 0;
+      let touchStartY = 0;
+      const stageEl = document.getElementById('presentation-stage');
+      stageEl.addEventListener('touchstart', (e) => {
+        if (anyDialogOpen() || !e.changedTouches || !e.changedTouches[0]) return;
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
+      }, { passive: true });
+
+      stageEl.addEventListener('touchend', (e) => {
+        if (anyDialogOpen() || !e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+          if (dx < 0) goToSlide(currentSlide + 1);
+          else goToSlide(currentSlide - 1);
+        }
+      }, { passive: true });
+
+      // Initialize Slide 1 silently
+      goToSlide(1, false);
+    })();
+  </script>
+</body>
+</html>
